@@ -148,9 +148,12 @@ Do not modify without care:
 Accumulated corrections. When the user corrects an approach, append a one-line concrete rule here before ending the session. Tighten an existing line instead of adding a duplicate.
 
 - For portfolio case studies spanning related sites, review all named sites and their shared user journeys across contributors.
-- Place project tags after the article body. Use a larger gap after the breadcrumbs to distinguish navigation from the hero content, and leave breadcrumb links unadorned at rest.
+- Place project tags above the case study title in place of breadcrumbs.
+- On the Projects index, align cards to even rows and stretch the final row to fill the container.
+- Reveal and clear Projects card borders from top left to bottom right. Finish drawing even after early exit, then clear only after both hover and keyboard focus have ended. End the light-mode stroke with a pastel pink from the palette.
 - Keep the project header borderless with 8 px vertical padding and `backdrop-filter: blur(2px)`. Let it scroll out with the page before animating its return on upward scroll. Use the 30% opaque theme background only after scrolling past the header height.
 - Use a 36 × 36 px logo for the project header’s Home link, with Home as its accessible name.
+- Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
