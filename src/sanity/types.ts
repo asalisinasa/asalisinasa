@@ -1,3 +1,6 @@
+import type { SanityImageObject } from "@sanity/image-url";
+import type { PortableTextBlock } from "next-sanity";
+
 export type ProfileLink = {
   label: string;
   href: string;
@@ -14,9 +17,38 @@ export type SkillGroup = {
 export type Project = {
   slug: { current: string; _type: "slug" } | string | null;
   title: string;
-  description: string;
+  description: string | null;
   tags: string[] | null;
   accentTags: string[] | null;
+};
+
+export type ProjectSummary = Pick<Project, "title" | "description"> & {
+  slug: string;
+};
+
+export type ArticleImage = SanityImageObject & {
+  _type: "image";
+  _key: string;
+  alt?: string;
+  dimensions: { width: number; height: number } | null;
+};
+
+export type ArticleVideo = {
+  _type: "video";
+  _key: string;
+  title?: string;
+  url: string | null;
+  captionsUrl: string | null;
+};
+
+export type ProjectPage = Pick<
+  Project,
+  "title" | "description" | "tags" | "accentTags"
+> & {
+  descriptionBlocks: PortableTextBlock[] | null;
+  hero: (Partial<SanityImageObject> & { alt?: string }) | null;
+  body: (PortableTextBlock | ArticleImage | ArticleVideo)[] | null;
+  nextProject: { title: string; slug: string | null } | null;
 };
 
 export type Profile = {

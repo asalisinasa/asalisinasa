@@ -29,6 +29,7 @@ export const structure: StructureResolver = (S) =>
                                         .documentId("pageHome")
                                         .title("Home"),
                                 ),
+                            S.documentTypeListItem("project").title("Projects"),
                         ]),
                 ),
             S.divider(),
@@ -81,6 +82,6 @@ export const structure: StructureResolver = (S) =>
             S.divider(),
             ...S.documentTypeListItems().filter((listItem) => {
                 const id = listItem.getId();
-                return id !== undefined && !SINGLETON_TYPES.has(id);
+                return id !== undefined && id !== "project" && !SINGLETON_TYPES.has(id);
             }),
         ]);

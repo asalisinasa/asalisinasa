@@ -44,7 +44,7 @@ export const homePageQuery = defineQuery(`
             "featuredProjects": featuredProjects[]-> {
                 "slug": slug.current,
                 title,
-                description,
+                "description": select(defined(description[]) => pt::text(description), description),
                 tags,
                 accentTags
             }
@@ -59,6 +59,34 @@ export const homePageUpdatedAtQuery = defineQuery(`
         },
         "sections": *[_id == "pageHome"][0].sections[]-> {
             _updatedAt
+        }
+    }
+`);
+
+export const projectsQuery = defineQuery(`
+    *[_type == "project" && defined(slug.current) && slug.current != ""] | order(lower(title) asc) {
+        "slug": slug.current,
+        title,
+        "description": select(defined(description[]) => pt::text(description), description)
+    }
+`);
+
+export const projectPageQuery = defineQuery(`
+    *[_type == "project" && slug.current == $slug][0] {
+        title,
+        "description": select(defined(description[]) => pt::text(description), description),
+        "descriptionBlocks": description[],
+        hero,
+        tags,
+        accentTags,
+        "body": richtext[] {
+            ...,
+            _type == "image" => { "dimensions": asset->metadata.dimensions },
+            _type == "video" => { "url": asset->url, "captionsUrl": captions.asset->url }
+        },
+        nextProject-> {
+            title,
+            "slug": slug.current
         }
     }
 `);

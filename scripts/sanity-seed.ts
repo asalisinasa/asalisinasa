@@ -1,6 +1,7 @@
 import { createClient, type SanityClient } from "@sanity/client";
 
 import { apiVersion, dataset, projectId } from "../sanity/env";
+import { projectDescriptionBlocks } from "../sanity/lib/project-description";
 
 let keyCounter = 0;
 const key = (prefix: string) => `${prefix}-${(keyCounter += 1).toString(36)}`;
@@ -102,7 +103,7 @@ async function seed() {
         _type: "project",
         slug: { _type: "slug", current: p.slug },
         title: p.title,
-        description: p.description,
+        description: projectDescriptionBlocks(p.description),
         tags: [...p.tags],
         accentTags: [...p.accentTags]
       });
