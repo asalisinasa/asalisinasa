@@ -29,7 +29,9 @@
 
     /* Pink */
     --pink: light-dark(#806586, #c9a2d0);
-    --pink-accent: light-dark(#be8fc6, #d8ade0);
+    /* --pink-accent: light-dark(#be8fc6, #d8ade0); */
+
+    --pink-accent: light-dark(#d700ff, #d700ff);
     --pink-dark: light-dark(#7e478a, #d8ade0);
     --pink-soft: light-dark(#e2cee9, #49324f);
     --pink-border: light-dark(#e2cee9, #72517c);
@@ -44,10 +46,8 @@
     /* Effects */
     --focus-ring: light-dark(#e8c876, #e8c876);
     --shadow-color: light-dark(rgb(39 50 71 / 10%), rgb(0 0 0 / 35%));
-    --shadow-card-hover-color: light-dark(
-      rgb(143 111 150 / 10%),
-      rgb(0 0 0 / 28%)
-    );
+    --shadow-card-hover-color: light-dark(rgb(143 111 150 / 10%),
+        rgb(0 0 0 / 28%));
     --bg-selection: light-dark(#cee9d4, #d8ade0);
 
     /* Theme control */

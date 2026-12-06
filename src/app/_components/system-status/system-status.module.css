@@ -46,7 +46,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--green);
+  color: var(--link-interaction-color, var(--green));
   font: var(--font-weight-bold) var(--font-size-medium) / var(--line-height-tight) var(--mono);
   text-decoration: none;
   text-underline-offset: 0.2em;
@@ -58,7 +58,6 @@
   }
 }
 
-.action:hover,
-.action:focus-visible {
+button.action:is(:hover, :focus-visible) {
   color: var(--pink);
 }
