@@ -96,7 +96,8 @@ type UpdatedAtDocument = {
   _updatedAt: string;
 };
 
-export type HomePageUpdatedAt = {
+export type SitemapData = {
   documents: UpdatedAtDocument[] | null;
   sections: UpdatedAtDocument[] | null;
+  projects: (UpdatedAtDocument & { slug: string })[] | null;
 };

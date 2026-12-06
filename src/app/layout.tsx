@@ -9,7 +9,15 @@ import type { SiteSettings } from "@/sanity/types";
 import { ThemeProvider } from "@/ui/theme";
 import { DisableDraftMode } from "@/widgets-ui/disable-draft-mode";
 
+import { siteUrl } from "./_lib/site-url";
 import "./globals.css";
+
+const defaultSiteSettings: SiteSettings = {
+  name: "Alina Stepanova",
+  title: "Alina Stepanova",
+  description:
+    "Alina Stepanova — Senior Frontend Engineer, React/TypeScript/Next.js, AI-assisted workflows, design systems, accessibility and performance."
+};
 
 async function getSiteSettings(): Promise<SiteSettings | null> {
   const { data } = await sanityFetch({
@@ -68,14 +76,13 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings();
-  if (!settings) {
-    return { icons: faviconIcons };
-  }
+  const settings = (await getSiteSettings()) ?? defaultSiteSettings;
 
   return {
+    metadataBase: new URL(siteUrl),
     title: settings.title,
     description: settings.description,
+    alternates: { canonical: "/" },
     icons: faviconIcons
   };
 }

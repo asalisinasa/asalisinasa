@@ -52,12 +52,16 @@ export const homePageQuery = defineQuery(`
     }
 `);
 
-export const homePageUpdatedAtQuery = defineQuery(`
+export const sitemapQuery = defineQuery(`
     {
         "documents": *[_id in ["siteSettings", "pageHome", "profile"]] {
             _updatedAt
         },
         "sections": *[_id == "pageHome"][0].sections[]-> {
+            _updatedAt
+        },
+        "projects": *[_type == "project" && defined(slug.current)] {
+            "slug": slug.current,
             _updatedAt
         }
     }
