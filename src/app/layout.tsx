@@ -83,7 +83,35 @@ export async function generateMetadata(): Promise<Metadata> {
     title: settings.title,
     description: settings.description,
     alternates: { canonical: "/" },
-    icons: faviconIcons
+    icons: faviconIcons,
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: settings.name,
+      title: settings.title,
+      description: settings.description,
+      images: [
+        {
+          url: "/opengraph-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.title,
+      description: settings.description,
+      images: [
+        {
+          url: "/twitter-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+        }
+      ]
+    }
   };
 }
 
