@@ -23,6 +23,13 @@ export const project = defineType({
                 }),
         }),
         defineField({
+            name: "hiddenFromSite",
+            title: "Hide from website",
+            type: "boolean",
+            description: "Publish this change to hide the project page and remove it from listings and the sitemap.",
+            initialValue: false,
+        }),
+        defineField({
             name: "title",
             title: "Title",
             type: "string",

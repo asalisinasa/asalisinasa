@@ -12,7 +12,6 @@ import { projectPath, projectsPath } from "@/sanity/project-path";
 import { projectPageQuery } from "@/sanity/queries";
 import type { ArticleImage, ArticleVideo, ProjectPage } from "@/sanity/types";
 
-import { ProjectHeader } from "./project-header";
 import styles from "./project-page.module.css";
 
 const imageBuilder = createImageUrlBuilder({
@@ -64,7 +63,7 @@ const getProject = cache(async (slug: string): Promise<ProjectPage> => {
   const { data } = await sanityFetch({
     query: projectPageQuery,
     params: { slug },
-    tags: ["project"],
+    tags: ["siteSettings", "pageHome", "project"],
     stega: false
   });
   const project = data as ProjectPage | null;
@@ -123,54 +122,27 @@ export async function generateMetadata(
 
 export default async function Project({ params }: Props) {
   const { slug } = await params;
-  const { title, description, descriptionBlocks, hero, tags, accentTags, body, nextProject } =
-    await getProject(slug);
+  const {
+    title,
+    description,
+    descriptionBlocks,
+    hero,
+    tags,
+    accentTags,
+    body,
+    nextProject,
+    projectsHidden
+  } = await getProject(slug);
 
   return (
-    <div className={styles.page}>
-      <ProjectHeader />
-      <main>
-        <article className={styles.project}>
-          <header className={styles.hero}>
-            <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-              <ol role="list">
-                <li>
-                  <Link href={projectsPath}>Projects</Link>
-                  <span aria-hidden="true">→</span>
-                </li>
-                <li aria-current="page">{title}</li>
-              </ol>
-            </nav>
-            <h1 className={styles.title}>{title}</h1>
-            {description?.trim() && (
-              <div className={styles.summary}>
-                {descriptionBlocks ? (
-                  <PortableText value={descriptionBlocks} />
-                ) : (
-                  <p>{description}</p>
-                )}
-              </div>
-            )}
-            {hero?.asset && (
-              <Image
-                className={styles.cover}
-                src={imageBuilder
-                  .image({ ...hero, asset: hero.asset })
-                  .size(coverWidth, coverHeight)
-                  .url()}
-                width={coverWidth}
-                height={coverHeight}
-                sizes="(max-width: 1160px) 100vw, 1120px"
-                alt={hero.alt ?? ""}
-                preload
-              />
-            )}
-          </header>
-          {body?.length ? (
-            <div className={styles.body}>
-              <PortableText value={body} components={bodyComponents} />
-            </div>
-          ) : null}
+    <main className={styles.main}>
+      <article className={styles.project}>
+        <header className={styles.hero}>
+          {!projectsHidden && (
+            <Link className={styles.allProjects} href={projectsPath}>
+              <span aria-hidden="true">←</span> All Projects
+            </Link>
+          )}
           {Boolean(tags?.length || accentTags?.length) && (
             <ul className={styles.tags} role="list" aria-label="Project tags">
               {tags?.map((tag) => (
@@ -188,22 +160,51 @@ export default async function Project({ params }: Props) {
               ))}
             </ul>
           )}
-        </article>
-        {nextProject?.slug && nextProject.slug !== slug && (
-          <nav aria-label="Project navigation">
-            <Link
-              className={styles.nextProject}
-              href={projectPath(nextProject.slug)}
-            >
-              <span className={styles.nextLabel}>Next project</span>
-              <span className={styles.nextTitle}>{nextProject.title}</span>
-              <span className={styles.nextArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </nav>
-        )}
-      </main>
-    </div>
+          <h1 className={styles.title}>{title}</h1>
+          {description?.trim() && (
+            <div className={styles.summary}>
+              {descriptionBlocks ? (
+                <PortableText value={descriptionBlocks} />
+              ) : (
+                <p>{description}</p>
+              )}
+            </div>
+          )}
+          {hero?.asset && (
+            <Image
+              className={styles.cover}
+              src={imageBuilder
+                .image({ ...hero, asset: hero.asset })
+                .size(coverWidth, coverHeight)
+                .url()}
+              width={coverWidth}
+              height={coverHeight}
+              sizes="(max-width: 1160px) 100vw, 1120px"
+              alt={hero.alt ?? ""}
+              preload
+            />
+          )}
+        </header>
+        {body?.length ? (
+          <div className={styles.body}>
+            <PortableText value={body} components={bodyComponents} />
+          </div>
+        ) : null}
+      </article>
+      {nextProject?.slug && nextProject.slug !== slug && (
+        <nav aria-label="Project navigation">
+          <Link
+            className={styles.nextProject}
+            href={projectPath(nextProject.slug)}
+          >
+            <span className={styles.nextLabel}>Next project</span>
+            <span className={styles.nextTitle}>{nextProject.title}</span>
+            <span className={styles.nextArrow} aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </nav>
+      )}
+    </main>
   );
 }

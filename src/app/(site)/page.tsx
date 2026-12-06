@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import { sanityFetch } from "@/sanity/lib/live";
 import { projectsPath } from "@/sanity/project-path";
@@ -47,9 +48,11 @@ function renderHomeSection(section: HomePageSection) {
 export default async function Home() {
   const { data } = await sanityFetch({
     query: homePageQuery,
-    tags: ["pageHome", "profile", "whoamiSection", "tagGroupsSection"]
+    tags: ["siteSettings", "pageHome", "profile", "whoamiSection", "tagGroupsSection"]
   });
   const page = data as HomePage | null;
+  if (page?.homeHidden) notFound();
+
   const profile = page?.profile ?? null;
   const sections = page?.sections ?? [];
 
@@ -61,9 +64,11 @@ export default async function Home() {
     <Container>
       <LayoutWindow>
         <LayoutWindow.Header>
-          <Link className={styles.link} href={projectsPath}>
-            Projects
-          </Link>
+          {!page.projectsHidden && (
+            <Link className={styles.link} href={projectsPath}>
+              Projects
+            </Link>
+          )}
           <ThemeToggle />
         </LayoutWindow.Header>
         <LayoutWindow.Main>

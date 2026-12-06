@@ -1,6 +1,11 @@
 import type { SanityImageObject } from "@sanity/image-url";
 import type { PortableTextBlock } from "next-sanity";
 
+export type PageVisibility = {
+  homeHidden: boolean;
+  projectsHidden: boolean;
+};
+
 export type ProfileLink = {
   label: string;
   href: string;
@@ -24,6 +29,11 @@ export type Project = {
 
 export type ProjectSummary = Pick<Project, "title" | "description"> & {
   slug: string;
+  hero: ProjectPage["hero"];
+};
+
+export type ProjectsPage = PageVisibility & {
+  projects: ProjectSummary[];
 };
 
 export type ArticleImage = SanityImageObject & {
@@ -44,7 +54,7 @@ export type ArticleVideo = {
 export type ProjectPage = Pick<
   Project,
   "title" | "description" | "tags" | "accentTags"
-> & {
+> & PageVisibility & {
   descriptionBlocks: PortableTextBlock[] | null;
   hero: (Partial<SanityImageObject> & { alt?: string }) | null;
   body: (PortableTextBlock | ArticleImage | ArticleVideo)[] | null;
@@ -80,7 +90,7 @@ export type TagGroupsSection = {
 
 export type HomePageSection = WhoamiSection | TagGroupsSection;
 
-export type HomePage = {
+export type HomePage = PageVisibility & {
   title: string;
   sections: HomePageSection[] | null;
   profile: Profile | null;
@@ -96,7 +106,7 @@ type UpdatedAtDocument = {
   _updatedAt: string;
 };
 
-export type SitemapData = {
+export type SitemapData = PageVisibility & {
   documents: UpdatedAtDocument[] | null;
   sections: UpdatedAtDocument[] | null;
   projects: (UpdatedAtDocument & { slug: string })[] | null;

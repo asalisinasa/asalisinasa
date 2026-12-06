@@ -1,4 +1,5 @@
 import { sanityFetch } from "@/sanity/lib/live";
+import { projectsPath } from "@/sanity/project-path";
 import { homePageQuery, siteSettingsQuery } from "@/sanity/queries";
 import type {
   HomePage,
@@ -33,7 +34,8 @@ function publicLink(link: ProfileLink) {
 }
 
 function buildLlmsTxt(settings: SiteSettings | null, page: HomePage | null) {
-  const sections = page?.sections ?? [];
+  const home = page?.homeHidden ? null : page;
+  const sections = home?.sections ?? [];
   const whoami = sections.find(
     (section): section is WhoamiSection => section._type === "whoamiSection"
   );
@@ -51,7 +53,7 @@ function buildLlmsTxt(settings: SiteSettings | null, page: HomePage | null) {
       .flatMap((group) => group.skills ?? [])
       .map(markdownText)
   );
-  const links = (page?.profile?.links ?? []).flatMap((link) => {
+  const links = (home?.profile?.links ?? []).flatMap((link) => {
     const markdownLink = publicLink(link);
     return markdownLink ? [markdownLink] : [];
   });
@@ -76,11 +78,11 @@ function buildLlmsTxt(settings: SiteSettings | null, page: HomePage | null) {
     `> ${description}`,
     "",
     `${name} is a ${role}.`,
-    page?.profile?.currentFocus
-      ? `Current focus: ${markdownText(page.profile.currentFocus)}.`
+    home?.profile?.currentFocus
+      ? `Current focus: ${markdownText(home.profile.currentFocus)}.`
       : "",
-    page?.profile?.status
-      ? `Availability: ${markdownText(page.profile.status)}.`
+    home?.profile?.status
+      ? `Availability: ${markdownText(home.profile.status)}.`
       : "",
     skills.length ? `Core expertise: ${skills.join(", ")}.` : ""
   ].filter(Boolean);
@@ -89,12 +91,21 @@ function buildLlmsTxt(settings: SiteSettings | null, page: HomePage | null) {
     lines.push("", "Selected work:", ...projects);
   }
 
-  lines.push(
-    "",
-    "## Primary resource",
-    "",
-    `- [Portfolio](${siteUrl}/): Official profile, expertise, selected work, and contact details.`
-  );
+  if (!page?.homeHidden) {
+    lines.push(
+      "",
+      "## Primary resource",
+      "",
+      `- [Portfolio](${siteUrl}/): Official profile, expertise, selected work, and contact details.`
+    );
+  } else if (!page.projectsHidden) {
+    lines.push(
+      "",
+      "## Primary resource",
+      "",
+      `- [Projects](${siteUrl}${projectsPath}): Project case studies.`
+    );
+  }
 
   if (links.length) {
     lines.push("", "## Contact and profiles", "", ...links);
@@ -108,17 +119,20 @@ export async function GET() {
     sanityFetch({
       query: siteSettingsQuery,
       tags: ["siteSettings"],
+      perspective: "published",
       stega: false
     }),
     sanityFetch({
       query: homePageQuery,
       tags: [
+        "siteSettings",
         "pageHome",
         "profile",
         "whoamiSection",
         "tagGroupsSection",
         "project"
       ],
+      perspective: "published",
       stega: false
     })
   ]);

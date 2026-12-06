@@ -3,9 +3,17 @@ import { defineQuery } from "next-sanity";
 import type { HomePage, SiteSettings } from "./types";
 
 const visibleOnSite = `hiddenFromSite != true`;
+const homePage = `*[_type == "pageHome" && _id == "pageHome"][0]`;
+const siteSettings = `*[_type == "siteSettings" && _id == "siteSettings"][0]`;
+const pageVisibility = `
+    "homeHidden": ${homePage}.hiddenFromSite == true,
+    "projectsHidden": ${siteSettings}.hideProjectsPage == true
+`;
+
+export const pageVisibilityQuery = defineQuery(`{ ${pageVisibility} }`);
 
 export const siteSettingsQuery = defineQuery(`
-    *[_type == "siteSettings" && _id == "siteSettings"][0] {
+    ${siteSettings} {
         name,
         title,
         description
@@ -13,7 +21,8 @@ export const siteSettingsQuery = defineQuery(`
 `);
 
 export const homePageQuery = defineQuery(`
-    *[_type == "pageHome" && _id == "pageHome"][0] {
+    ${homePage} {
+        ${pageVisibility},
         title,
         "sections": (sections[]->)[defined(_id) && ${visibleOnSite}] {
             _type,
@@ -43,7 +52,7 @@ export const homePageQuery = defineQuery(`
                 href,
                 kind
             }),
-            "featuredProjects": featuredProjects[]-> {
+            "featuredProjects": (featuredProjects[]->)[defined(_id) && ${visibleOnSite}] {
                 "slug": slug.current,
                 title,
                 "description": select(defined(description[]) => pt::text(description), description),
@@ -56,13 +65,14 @@ export const homePageQuery = defineQuery(`
 
 export const sitemapQuery = defineQuery(`
     {
+        ${pageVisibility},
         "documents": *[_id in ["siteSettings", "pageHome", "profile"]] {
             _updatedAt
         },
-        "sections": *[_id == "pageHome"][0].sections[]-> {
+        "sections": ${homePage}.sections[]-> {
             _updatedAt
         },
-        "projects": *[_type == "project" && defined(slug.current)] {
+        "projects": *[_type == "project" && ${visibleOnSite} && defined(slug.current) && slug.current != ""] {
             "slug": slug.current,
             _updatedAt
         }
@@ -70,15 +80,20 @@ export const sitemapQuery = defineQuery(`
 `);
 
 export const projectsQuery = defineQuery(`
-    *[_type == "project" && defined(slug.current) && slug.current != ""] | order(lower(title) asc) {
-        "slug": slug.current,
-        title,
-        "description": select(defined(description[]) => pt::text(description), description)
+    {
+        ${pageVisibility},
+        "projects": *[_type == "project" && ${visibleOnSite} && defined(slug.current) && slug.current != ""] | order(lower(title) asc) {
+            "slug": slug.current,
+            title,
+            "description": select(defined(description[]) => pt::text(description), description),
+            hero
+        }
     }
 `);
 
 export const projectPageQuery = defineQuery(`
-    *[_type == "project" && slug.current == $slug][0] {
+    *[_type == "project" && slug.current == $slug && ${visibleOnSite}][0] {
+        ${pageVisibility},
         title,
         "description": select(defined(description[]) => pt::text(description), description),
         "descriptionBlocks": description[],
@@ -90,10 +105,10 @@ export const projectPageQuery = defineQuery(`
             _type == "image" => { "dimensions": asset->metadata.dimensions },
             _type == "video" => { "url": asset->url, "captionsUrl": captions.asset->url }
         },
-        nextProject-> {
+        "nextProject": select(nextProject->hiddenFromSite != true => nextProject->{
             title,
             "slug": slug.current
-        }
+        })
     }
 `);
 

@@ -6,6 +6,13 @@ export const pageHome = defineType({
     title: "Home page",
     fields: [
         defineField({
+            name: "hiddenFromSite",
+            title: "Hide from website",
+            type: "boolean",
+            description: "Publish this change to hide the home page and remove it from the sitemap.",
+            initialValue: false,
+        }),
+        defineField({
             name: "title",
             title: "Title",
             type: "string",
