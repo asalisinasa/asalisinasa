@@ -1,39 +1,37 @@
-import type { Project } from "@/sanity/types";
-import { TerminalSection } from "@/widgets-ui/terminal-section";
+import Link from "next/link";
+
+import { projectPath } from "@/sanity/project-path";
+import type { ProjectSummary } from "@/sanity/types";
 
 import styles from "./work-section.module.css";
 
-function projectSlug(project: Project): string {
-  return typeof project.slug === "string"
-    ? project.slug
-    : (project.slug?.current ?? "");
-}
-
-export function WorkSection({
-  title = "ls ~/selected-work/",
-  projects
-}: {
-  title?: string;
-  projects: Project[];
-}) {
+export function WorkSection({ projects }: { projects: ProjectSummary[] }) {
   return (
-    <TerminalSection title={title} ariaLabel="Selected work">
-      <ul className={styles.grid}>
-        {projects.map((project) => (
-          <li key={project.title}>
-            <a
-              className={styles.card}
-              href={`#${projectSlug(project)}`}
-              aria-label={project.title}
-            >
-              <div>
-                <h3 className={styles.cardTitle}>[{projectSlug(project)}]</h3>
-                <p className={styles.cardDesc}>{project.description}</p>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </TerminalSection>
+    <section className={styles.section} aria-labelledby="projects-heading">
+      <h1 className={styles.heading} id="projects-heading">
+        Projects
+      </h1>
+      {projects.length ? (
+        <ul className={styles.grid} role="list">
+          {projects.map(({ slug, title, description }) => (
+            <li key={slug}>
+              <Link className={styles.card} href={projectPath(slug)}>
+                <div>
+                  <h2 className={styles.cardTitle}>{title}</h2>
+                  {description?.trim() && (
+                    <p className={styles.cardDesc}>{description}</p>
+                  )}
+                </div>
+                <span className={styles.arrow} aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No projects published yet.</p>
+      )}
+    </section>
   );
 }
