@@ -2,6 +2,8 @@ import { defineQuery } from "next-sanity";
 
 import type { HomePage, SiteSettings } from "./types";
 
+const visibleOnSite = `hiddenFromSite != true`;
+
 export const siteSettingsQuery = defineQuery(`
     *[_type == "siteSettings" && _id == "siteSettings"][0] {
         name,
@@ -13,7 +15,7 @@ export const siteSettingsQuery = defineQuery(`
 export const homePageQuery = defineQuery(`
     *[_type == "pageHome" && _id == "pageHome"][0] {
         title,
-        sections[]->{
+        "sections": (sections[]->)[defined(_id) && ${visibleOnSite}] {
             _type,
             _id,
             "slug": slug.current,
@@ -36,11 +38,11 @@ export const homePageQuery = defineQuery(`
             uptime,
             currentFocus,
             status,
-            links[] {
+            "links": select(hideConnectSection != true => links[] {
                 label,
                 href,
                 kind
-            },
+            }),
             "featuredProjects": featuredProjects[]-> {
                 "slug": slug.current,
                 title,

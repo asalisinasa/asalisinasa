@@ -30,6 +30,13 @@ export const profile = defineType({
             description: "Text after ▸ status",
         }),
         defineField({
+            name: "hideConnectSection",
+            title: "Hide Connect section",
+            type: "boolean",
+            description: "Publish this change to hide the Connect section from the website.",
+            initialValue: false,
+        }),
+        defineField({
             name: "links",
             title: "Connect links",
             type: "array",
