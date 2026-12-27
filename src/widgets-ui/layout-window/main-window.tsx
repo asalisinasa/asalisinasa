@@ -1,17 +1,19 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, use, useRef } from "react";
 
 import { useForwardDocumentScroll } from "./use-forward-document-scroll";
+import { WindowContext } from "./window-context";
 
 import styles from "./layout-window.module.css";
 
 export function MainWindow({ children }: { children: ReactNode }) {
   const scrollerRef = useRef<HTMLElement>(null);
-  useForwardDocumentScroll(scrollerRef);
+  const minimized = use(WindowContext)?.mode === "minimized";
+  useForwardDocumentScroll(scrollerRef, minimized);
 
   return (
-    <main ref={scrollerRef} className={styles.body}>
+    <main ref={scrollerRef} className={styles.body} inert={minimized}>
       {children}
     </main>
   );

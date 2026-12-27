@@ -29,7 +29,7 @@ export function SystemStatus({
 
   return (
     <Container>
-      <LayoutWindow>
+      <LayoutWindow draggable>
         <LayoutWindow.Header>
           <ThemeToggle />
         </LayoutWindow.Header>

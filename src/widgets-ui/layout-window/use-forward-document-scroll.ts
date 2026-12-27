@@ -27,17 +27,20 @@ function normalizeWheelDelta(
  * inside the scroller is left untouched.
  */
 export function useForwardDocumentScroll(
-  scrollerRef: RefObject<HTMLElement | null>
+  scrollerRef: RefObject<HTMLElement | null>,
+  minimized: boolean
 ): void {
   const touchActiveRef = useRef(false);
   const lastTouchYRef = useRef(0);
 
   useEffect(() => {
+    if (minimized) return;
+
     const getScroller = (): HTMLElement | null => scrollerRef.current;
 
     const onWheel = (event: WheelEvent): void => {
       const scroller = getScroller();
-      if (!scroller || isNodeInside(scroller, event.target)) {
+      if (!scroller || event.ctrlKey || isNodeInside(scroller, event.target)) {
         return;
       }
 
@@ -50,7 +53,11 @@ export function useForwardDocumentScroll(
     };
 
     const onTouchStart = (event: TouchEvent): void => {
-      if (event.touches.length !== 1) {
+      if (
+        event.touches.length !== 1 ||
+        (event.target instanceof Element &&
+          event.target.closest("[data-window-bar]"))
+      ) {
         touchActiveRef.current = false;
         return;
       }
@@ -94,11 +101,12 @@ export function useForwardDocumentScroll(
     window.addEventListener("touchcancel", onTouchEnd);
 
     return () => {
+      onTouchEnd();
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [scrollerRef]);
+  }, [scrollerRef, minimized]);
 }
