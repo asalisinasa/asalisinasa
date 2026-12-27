@@ -70,3 +70,7 @@
   min-height: var(--size-bar-height);
   color: var(--green-dark);
 }
+
+.homeLink:hover {
+  color: var(--link-highlight-color);
+}
