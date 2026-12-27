@@ -52,7 +52,12 @@ const bodyComponents: PortableTextComponents = {
           crossOrigin={value.captionsUrl ? "anonymous" : undefined}
         >
           {value.captionsUrl && (
-            <track kind="captions" src={value.captionsUrl} srcLang="en" label="English" />
+            <track
+              kind="captions"
+              src={value.captionsUrl}
+              srcLang="en"
+              label="English"
+            />
           )}
         </video>
       ) : null
@@ -82,7 +87,8 @@ export async function generateMetadata(
   const { slug } = await params;
   const project = await getProject(slug);
   const { title, hero } = project;
-  const description = project.description?.replace(/\s+/g, " ").trim() || undefined;
+  const description =
+    project.description?.replace(/\s+/g, " ").trim() || undefined;
   const url = projectPath(slug);
   const inherited = await parent;
   const images = hero?.asset
@@ -129,10 +135,13 @@ export default async function Project({ params }: Props) {
     hero,
     tags,
     accentTags,
+    technologies,
     body,
     nextProject,
     projectsHidden
   } = await getProject(slug);
+  const builtWith =
+    technologies?.map((technology) => technology.trim()).filter(Boolean) ?? [];
 
   return (
     <main className={styles.main}>
@@ -189,6 +198,20 @@ export default async function Project({ params }: Props) {
           <div className={styles.body}>
             <PortableText value={body} components={bodyComponents} />
           </div>
+        ) : null}
+        {builtWith.length ? (
+          <section className={styles.builtWith} aria-labelledby="built-with">
+            <h2 id="built-with" className={styles.builtWithTitle}>
+              Built with
+            </h2>
+            <ul className={styles.technologyList} role="list">
+              {builtWith.map((technology) => (
+                <li key={technology} className={styles.technology}>
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
       </article>
       {nextProject?.slug && nextProject.slug !== slug && (

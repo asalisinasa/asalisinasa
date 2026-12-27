@@ -100,6 +100,7 @@ export const projectPageQuery = defineQuery(`
         hero,
         tags,
         accentTags,
+        technologies,
         "body": richtext[] {
             ...,
             _type == "image" => { "dimensions": asset->metadata.dimensions },

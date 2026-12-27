@@ -104,6 +104,15 @@ export const project = defineType({
             ],
         }),
         defineField({
+            name: "technologies",
+            title: "Built with",
+            type: "array",
+            of: [{ type: "string" }],
+            options: { layout: "tags" },
+            description: "Technologies shown in the Built with section of this project",
+            validation: (r) => r.unique(),
+        }),
+        defineField({
             name: "nextProject",
             title: "Next project",
             type: "reference",

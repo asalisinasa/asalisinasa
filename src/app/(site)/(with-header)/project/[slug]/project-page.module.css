@@ -128,13 +128,45 @@
   font-family: var(--mono);
 }
 
+.builtWith {
+  display: grid;
+  gap: var(--spacing-x-large);
+  width: min(100%, 66ch);
+  margin-inline: auto;
+  padding-block: clamp(var(--spacing-3x-large), 5vw, var(--spacing-5x-large));
+  border-block: var(--border-width-small) solid var(--terminal-border);
+}
+
+.builtWithTitle {
+  color: var(--text-strong);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: var(--line-height-tight);
+}
+
+.technologyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-small);
+}
+
+.technology {
+  padding: var(--spacing-4x-small) var(--spacing-small);
+  border: var(--border-width-small) solid var(--green-border);
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font: var(--font-weight-semibold) var(--font-size-small) /
+    var(--line-height-tight) var(--mono);
+}
+
 .nextProject {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--spacing-x-small) var(--spacing-x-large);
   align-items: center;
   padding: clamp(1rem, 4vw, 2.25rem);
-  border: var(--border-width-small) solid var(--link-interaction-color, var(--terminal-border));
+  border: var(--border-width-small) solid
+    var(--link-interaction-color, var(--terminal-border));
   border-radius: var(--radius);
   background: var(--card-bg);
   transition: border-color var(--transition-fast);

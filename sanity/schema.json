@@ -920,6 +920,16 @@
         },
         "optional": true
       },
+      "technologies": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
       "nextProject": {
         "type": "objectAttribute",
         "value": {

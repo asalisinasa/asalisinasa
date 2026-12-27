@@ -25,6 +25,7 @@ export type Project = {
   description: string | null;
   tags: string[] | null;
   accentTags: string[] | null;
+  technologies: string[] | null;
 };
 
 export type ProjectSummary = Pick<Project, "title" | "description"> & {
@@ -53,13 +54,14 @@ export type ArticleVideo = {
 
 export type ProjectPage = Pick<
   Project,
-  "title" | "description" | "tags" | "accentTags"
-> & PageVisibility & {
-  descriptionBlocks: PortableTextBlock[] | null;
-  hero: (Partial<SanityImageObject> & { alt?: string }) | null;
-  body: (PortableTextBlock | ArticleImage | ArticleVideo)[] | null;
-  nextProject: { title: string; slug: string | null } | null;
-};
+  "title" | "description" | "tags" | "accentTags" | "technologies"
+> &
+  PageVisibility & {
+    descriptionBlocks: PortableTextBlock[] | null;
+    hero: (Partial<SanityImageObject> & { alt?: string }) | null;
+    body: (PortableTextBlock | ArticleImage | ArticleVideo)[] | null;
+    nextProject: { title: string; slug: string | null } | null;
+  };
 
 export type Profile = {
   uptime: string | null;
