@@ -14,11 +14,14 @@ const description = "Project case studies by Alina Stepanova.";
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false },
   alternates: { canonical: projectsPath },
   openGraph: { title, description, url: projectsPath, type: "website" }
 };
 
 export default async function Projects() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const { data } = await sanityFetch({
     query: projectsQuery,
     tags: ["siteSettings", "pageHome", "project"],

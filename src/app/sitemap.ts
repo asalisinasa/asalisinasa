@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 
 import { sanityFetch } from "@/sanity/lib/live";
-import { projectPath, projectsPath } from "@/sanity/project-path";
 import { sitemapQuery } from "@/sanity/queries";
 import type { SitemapData } from "@/sanity/types";
 
@@ -35,12 +34,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? new Date(Math.max(...timestamps))
     : undefined;
 
-  return [
-    ...(updatedAt?.homeHidden ? [] : [{ url: `${siteUrl}/`, lastModified }]),
-    ...(updatedAt?.projectsHidden ? [] : [{ url: `${siteUrl}${projectsPath}` }]),
-    ...(updatedAt?.projects ?? []).map(({ slug, _updatedAt }) => ({
-      url: `${siteUrl}${projectPath(slug)}`,
-      lastModified: _updatedAt
-    }))
-  ];
+  return updatedAt?.homeHidden ? [] : [{ url: `${siteUrl}/`, lastModified }];
 }

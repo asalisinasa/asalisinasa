@@ -1,8 +1,8 @@
-import Link from "next/link";
+// import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { sanityFetch } from "@/sanity/lib/live";
-import { projectsPath } from "@/sanity/project-path";
+// import { projectsPath } from "@/sanity/project-path";
 import { homePageQuery } from "@/sanity/queries";
 import type { HomePage, HomePageSection } from "@/sanity/types";
 import { Container } from "@/ui/container";
@@ -15,7 +15,7 @@ import { SectionTerminalHero } from "./_sections/section-terminal-hero/section-t
 // import { FocusSection } from "./_sections/focus/focus-section";
 // import { StatusSection } from "./_sections/status/status-section";
 // import { UptimeSection } from "./_sections/uptime/uptime-section";
-import styles from "./navigation.module.css";
+// import styles from "./navigation.module.css";
 
 function renderHomeSection(section: HomePageSection) {
   switch (section._type) {
@@ -64,11 +64,11 @@ export default async function Home() {
     <Container>
       <LayoutWindow draggable>
         <LayoutWindow.Header>
-          {!page.projectsHidden && (
+          {/* {!page.projectsHidden && (
             <Link className={styles.link} href={projectsPath}>
               Projects
             </Link>
-          )}
+          )} */}
           <ThemeToggle />
         </LayoutWindow.Header>
         <LayoutWindow.Main>

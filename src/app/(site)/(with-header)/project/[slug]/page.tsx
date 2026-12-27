@@ -65,6 +65,8 @@ const bodyComponents: PortableTextComponents = {
 };
 
 const getProject = cache(async (slug: string): Promise<ProjectPage> => {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const { data } = await sanityFetch({
     query: projectPageQuery,
     params: { slug },
@@ -108,6 +110,7 @@ export async function generateMetadata(
   return {
     title,
     description,
+    robots: { index: false },
     alternates: { canonical: url },
     openGraph: {
       type: "article",
