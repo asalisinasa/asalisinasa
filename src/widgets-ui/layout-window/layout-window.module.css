@@ -255,6 +255,7 @@
 .mover {
   position: absolute;
   left: 90px;
+  pointer-events: none;
 }
 
 @media (pointer: coarse) {
@@ -282,6 +283,10 @@
   color: var(--muted);
 }
 
+.mover:not(:has(:focus-visible)) .moveTrigger {
+  opacity: 0;
+}
+
 .mover button:hover,
 .moveTrigger[aria-expanded="true"] {
   background: var(--divider);
@@ -289,9 +294,7 @@
 }
 
 @media (hover: hover) {
-  .controls:not(:hover, :has(:focus-visible)) path,
-  .bar:not(:hover, :focus-within) .moveTrigger,
-  [data-dragging] .moveTrigger {
+  .controls:not(:hover, :has(:focus-visible)) path {
     opacity: 0;
   }
 }
@@ -308,6 +311,7 @@
 
 .moveActions {
   gap: var(--spacing-2x-small);
+  pointer-events: auto;
 }
 
 .moveActions button:nth-last-child(2) {
