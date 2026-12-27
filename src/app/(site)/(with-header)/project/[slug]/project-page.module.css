@@ -68,13 +68,17 @@
   margin-top: clamp(0.5rem, 3vw, 2rem);
   border: var(--border-width-small) solid var(--terminal-border);
   border-radius: var(--radius);
-  background: var(--card-bg);
+  background-color: var(--terminal-border);
 }
 
-.body {
+.body,
+.builtWith {
   width: min(100%, 66ch);
   margin-inline: auto;
   font-size: var(--font-size-body);
+}
+
+.body {
   color: var(--text);
   line-height: 1.65;
 }
@@ -131,8 +135,6 @@
 .builtWith {
   display: grid;
   gap: var(--spacing-x-large);
-  width: min(100%, 66ch);
-  margin-inline: auto;
   padding-block: clamp(var(--spacing-3x-large), 5vw, var(--spacing-5x-large));
   border-block: var(--border-width-small) solid var(--terminal-border);
 }
