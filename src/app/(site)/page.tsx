@@ -62,7 +62,7 @@ export default async function Home() {
 
   return (
     <Container>
-      <LayoutWindow>
+      <LayoutWindow draggable>
         <LayoutWindow.Header>
           {!page.projectsHidden && (
             <Link className={styles.link} href={projectsPath}>
