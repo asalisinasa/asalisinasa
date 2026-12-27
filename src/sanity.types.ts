@@ -25,11 +25,9 @@ export type TagGroupsSection = {
   slug?: Slug;
   title?: string;
   ariaLabel?: string;
-  groups?: Array<
-    {
-      _key: string;
-    } & SkillGroup
-  >;
+  groups?: Array<{
+    _key: string;
+  } & SkillGroup>;
 };
 
 export type WhoamiSection = {
@@ -115,48 +113,43 @@ export type Project = {
     alt?: string;
     _type: "image";
   };
-  richtext?: Array<
-    | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?:
-          "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }
-    | {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-      }
-    | {
-        asset?: SanityFileAssetReference;
-        media?: unknown;
-        title?: string;
-        captions?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          _type: "file";
-        };
-        _type: "video";
-        _key: string;
-      }
-  >;
+  richtext?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  } | {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+    _key: string;
+  } | {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    title?: string;
+    captions?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    _type: "video";
+    _key: string;
+  }>;
   technologies?: Array<string>;
   nextProject?: ProjectReference;
   tags?: Array<string>;
@@ -195,11 +188,9 @@ export type Profile = {
     kind?: "primary" | "social" | "archive";
     _key: string;
   }>;
-  featuredProjects?: Array<
-    {
-      _key: string;
-    } & ProjectReference
-  >;
+  featuredProjects?: Array<{
+    _key: string;
+  } & ProjectReference>;
 };
 
 export type WhoamiSectionReference = {
@@ -224,14 +215,11 @@ export type PageHome = {
   _rev: string;
   hiddenFromSite?: boolean;
   title?: string;
-  sections?: Array<
-    | ({
-        _key: string;
-      } & WhoamiSectionReference)
-    | ({
-        _key: string;
-      } & TagGroupsSectionReference)
-  >;
+  sections?: Array<{
+    _key: string;
+  } & WhoamiSectionReference | {
+    _key: string;
+  } & TagGroupsSectionReference>;
 };
 
 export type SiteSettings = {
@@ -343,30 +331,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes =
-  | TagGroupsSection
-  | WhoamiSection
-  | Slug
-  | SkillGroup
-  | SanityImageAssetReference
-  | SanityFileAssetReference
-  | ProjectReference
-  | Project
-  | SanityImageCrop
-  | SanityImageHotspot
-  | Profile
-  | WhoamiSectionReference
-  | TagGroupsSectionReference
-  | PageHome
-  | SiteSettings
-  | SanityImagePaletteSwatch
-  | SanityImagePalette
-  | SanityImageDimensions
-  | SanityImageMetadata
-  | SanityFileAsset
-  | SanityAssetSourceData
-  | SanityImageAsset
-  | Geopoint;
+export type AllSanitySchemaTypes = TagGroupsSection | WhoamiSection | Slug | SkillGroup | SanityImageAssetReference | SanityFileAssetReference | ProjectReference | Project | SanityImageCrop | SanityImageHotspot | Profile | WhoamiSectionReference | TagGroupsSectionReference | PageHome | SiteSettings | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../src/sanity/queries.ts
 // Variable: pageVisibilityQuery
@@ -392,30 +357,27 @@ export type HomePageQueryResult = {
   homeHidden: boolean | false;
   projectsHidden: boolean | false;
   title: string | null;
-  sections: Array<
-    | {
-        _type: "tagGroupsSection";
-        _id: string;
-        slug: string | null;
-        title: string | null;
-        ariaLabel: string | null;
-        groups: Array<{
-          _key: string;
-          title: string | null;
-          tone: "green" | "pink" | null;
-          skills: Array<string> | null;
-        }> | null;
-      }
-    | {
-        _type: "whoamiSection";
-        _id: string;
-        slug: string | null;
-        title: string | null;
-        ariaLabel: string | null;
-        name: string | null;
-        role: string | null;
-      }
-  > | null;
+  sections: Array<{
+    _type: "tagGroupsSection";
+    _id: string;
+    slug: string | null;
+    title: string | null;
+    ariaLabel: string | null;
+    groups: Array<{
+      _key: string;
+      title: string | null;
+      tone: "green" | "pink" | null;
+      skills: Array<string> | null;
+    }> | null;
+  } | {
+    _type: "whoamiSection";
+    _id: string;
+    slug: string | null;
+    title: string | null;
+    ariaLabel: string | null;
+    name: string | null;
+    role: string | null;
+  }> | null;
   profile: {
     uptime: string | null;
     currentFocus: string | null;
@@ -428,27 +390,24 @@ export type HomePageQueryResult = {
     featuredProjects: Array<{
       slug: string | null;
       title: string | null;
-      description:
-        | Array<{
-            children?: Array<{
-              marks?: Array<string>;
-              text?: string;
-              _type: "span";
-              _key: string;
-            }>;
-            style?: "normal";
-            listItem?: "bullet" | "number";
-            markDefs?: Array<{
-              href?: string;
-              _type: "link";
-              _key: string;
-            }>;
-            level?: number;
-            _type: "block";
-            _key: string;
-          }>
-        | string
-        | null;
+      description: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }> | string | null;
       tags: Array<string> | null;
       accentTags: Array<string> | null;
     }> | null;
@@ -482,27 +441,24 @@ export type ProjectsQueryResult = {
   projects: Array<{
     slug: string | null;
     title: string | null;
-    description:
-      | Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?: "normal";
-          listItem?: "bullet" | "number";
-          markDefs?: Array<{
-            href?: string;
-            _type: "link";
-            _key: string;
-          }>;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }>
-      | string
-      | null;
+    description: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }> | string | null;
     hero: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -521,27 +477,24 @@ export type ProjectPageQueryResult = {
   homeHidden: boolean | false;
   projectsHidden: boolean | false;
   title: string | null;
-  description:
-    | Array<{
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?: "normal";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }>
-    | string
-    | null;
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | string | null;
   descriptionBlocks: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -571,51 +524,46 @@ export type ProjectPageQueryResult = {
   tags: Array<string> | null;
   accentTags: Array<string> | null;
   technologies: Array<string> | null;
-  body: Array<
-    | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?:
-          "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }
-    | {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-        dimensions: SanityImageDimensions | null;
-      }
-    | {
-        asset?: SanityFileAssetReference;
-        media?: unknown;
-        title?: string;
-        captions?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          _type: "file";
-        };
-        _type: "video";
-        _key: string;
-        url: string | null;
-        captionsUrl: string | null;
-      }
-  > | null;
+  body: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  } | {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+    _key: string;
+    dimensions: SanityImageDimensions | null;
+  } | {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    title?: string;
+    captions?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    _type: "video";
+    _key: string;
+    url: string | null;
+    captionsUrl: string | null;
+  }> | null;
   nextProject: {
     title: string | null;
     slug: string | null;
@@ -626,11 +574,11 @@ export type ProjectPageQueryResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '{ \n    "homeHidden": *[_type == "pageHome" && _id == "pageHome"][0].hiddenFromSite == true,\n    "projectsHidden": *[_type == "siteSettings" && _id == "siteSettings"][0].hideProjectsPage == true\n }': PageVisibilityQueryResult;
-    '\n    *[_type == "siteSettings" && _id == "siteSettings"][0] {\n        name,\n        title,\n        description\n    }\n': SiteSettingsQueryResult;
-    '\n    *[_type == "pageHome" && _id == "pageHome"][0] {\n        \n    "homeHidden": *[_type == "pageHome" && _id == "pageHome"][0].hiddenFromSite == true,\n    "projectsHidden": *[_type == "siteSettings" && _id == "siteSettings"][0].hideProjectsPage == true\n,\n        title,\n        "sections": (sections[]->)[defined(_id) && hiddenFromSite != true] {\n            _type,\n            _id,\n            "slug": slug.current,\n            title,\n            ariaLabel,\n            _type == "whoamiSection" => {\n                name,\n                role\n            },\n            _type == "tagGroupsSection" => {\n                groups[] {\n                    _key,\n                    title,\n                    tone,\n                    skills\n                }\n            }\n        },\n        "profile": *[_type == "profile" && _id == "profile"][0] {\n            uptime,\n            currentFocus,\n            status,\n            "links": select(hideConnectSection != true => links[] {\n                label,\n                href,\n                kind\n            }),\n            "featuredProjects": (featuredProjects[]->)[defined(_id) && hiddenFromSite != true] {\n                "slug": slug.current,\n                title,\n                "description": select(defined(description[]) => pt::text(description), description),\n                tags,\n                accentTags\n            }\n        }\n    }\n': HomePageQueryResult;
-    '\n    {\n        \n    "homeHidden": *[_type == "pageHome" && _id == "pageHome"][0].hiddenFromSite == true,\n    "projectsHidden": *[_type == "siteSettings" && _id == "siteSettings"][0].hideProjectsPage == true\n,\n        "documents": *[_id in ["siteSettings", "pageHome", "profile"]] {\n            _updatedAt\n        },\n        "sections": *[_type == "pageHome" && _id == "pageHome"][0].sections[]-> {\n            _updatedAt\n        },\n        "projects": *[_type == "project" && hiddenFromSite != true && defined(slug.current) && slug.current != ""] {\n            "slug": slug.current,\n            _updatedAt\n        }\n    }\n': SitemapQueryResult;
-    '\n    {\n        \n    "homeHidden": *[_type == "pageHome" && _id == "pageHome"][0].hiddenFromSite == true,\n    "projectsHidden": *[_type == "siteSettings" && _id == "siteSettings"][0].hideProjectsPage == true\n,\n        "projects": *[_type == "project" && hiddenFromSite != true && defined(slug.current) && slug.current != ""] | order(lower(title) asc) {\n            "slug": slug.current,\n            title,\n            "description": select(defined(description[]) => pt::text(description), description),\n            hero\n        }\n    }\n': ProjectsQueryResult;
-    '\n    *[_type == "project" && slug.current == $slug && hiddenFromSite != true][0] {\n        \n    "homeHidden": *[_type == "pageHome" && _id == "pageHome"][0].hiddenFromSite == true,\n    "projectsHidden": *[_type == "siteSettings" && _id == "siteSettings"][0].hideProjectsPage == true\n,\n        title,\n        "description": select(defined(description[]) => pt::text(description), description),\n        "descriptionBlocks": description[],\n        hero,\n        tags,\n        accentTags,\n        technologies,\n        "body": richtext[] {\n            ...,\n            _type == "image" => { "dimensions": asset->metadata.dimensions },\n            _type == "video" => { "url": asset->url, "captionsUrl": captions.asset->url }\n        },\n        "nextProject": select(nextProject->hiddenFromSite != true => nextProject->{\n            title,\n            "slug": slug.current\n        })\n    }\n': ProjectPageQueryResult;
+    "{ \n    \"homeHidden\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].hiddenFromSite == true,\n    \"projectsHidden\": *[_type == \"siteSettings\" && _id == \"siteSettings\"][0].hideProjectsPage == true\n }": PageVisibilityQueryResult;
+    "\n    *[_type == \"siteSettings\" && _id == \"siteSettings\"][0] {\n        name,\n        title,\n        description\n    }\n": SiteSettingsQueryResult;
+    "\n    *[_type == \"pageHome\" && _id == \"pageHome\"][0] {\n        \n    \"homeHidden\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].hiddenFromSite == true,\n    \"projectsHidden\": *[_type == \"siteSettings\" && _id == \"siteSettings\"][0].hideProjectsPage == true\n,\n        title,\n        \"sections\": (sections[]->)[defined(_id) && hiddenFromSite != true] {\n            _type,\n            _id,\n            \"slug\": slug.current,\n            title,\n            ariaLabel,\n            _type == \"whoamiSection\" => {\n                name,\n                role\n            },\n            _type == \"tagGroupsSection\" => {\n                groups[] {\n                    _key,\n                    title,\n                    tone,\n                    skills\n                }\n            }\n        },\n        \"profile\": *[_type == \"profile\" && _id == \"profile\"][0] {\n            uptime,\n            currentFocus,\n            status,\n            \"links\": select(hideConnectSection != true => links[] {\n                label,\n                href,\n                kind\n            }),\n            \"featuredProjects\": (featuredProjects[]->)[defined(_id) && hiddenFromSite != true] {\n                \"slug\": slug.current,\n                title,\n                \"description\": select(defined(description[]) => pt::text(description), description),\n                tags,\n                accentTags\n            }\n        }\n    }\n": HomePageQueryResult;
+    "\n    {\n        \n    \"homeHidden\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].hiddenFromSite == true,\n    \"projectsHidden\": *[_type == \"siteSettings\" && _id == \"siteSettings\"][0].hideProjectsPage == true\n,\n        \"documents\": *[_id in [\"siteSettings\", \"pageHome\", \"profile\"]] {\n            _updatedAt\n        },\n        \"sections\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].sections[]-> {\n            _updatedAt\n        },\n        \"projects\": *[_type == \"project\" && hiddenFromSite != true && defined(slug.current) && slug.current != \"\"] {\n            \"slug\": slug.current,\n            _updatedAt\n        }\n    }\n": SitemapQueryResult;
+    "\n    {\n        \n    \"homeHidden\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].hiddenFromSite == true,\n    \"projectsHidden\": *[_type == \"siteSettings\" && _id == \"siteSettings\"][0].hideProjectsPage == true\n,\n        \"projects\": *[_type == \"project\" && hiddenFromSite != true && defined(slug.current) && slug.current != \"\"] | order(lower(title) asc) {\n            \"slug\": slug.current,\n            title,\n            \"description\": select(defined(description[]) => pt::text(description), description),\n            hero\n        }\n    }\n": ProjectsQueryResult;
+    "\n    *[_type == \"project\" && slug.current == $slug && hiddenFromSite != true][0] {\n        \n    \"homeHidden\": *[_type == \"pageHome\" && _id == \"pageHome\"][0].hiddenFromSite == true,\n    \"projectsHidden\": *[_type == \"siteSettings\" && _id == \"siteSettings\"][0].hideProjectsPage == true\n,\n        title,\n        \"description\": select(defined(description[]) => pt::text(description), description),\n        \"descriptionBlocks\": description[],\n        hero,\n        tags,\n        accentTags,\n        technologies,\n        \"body\": richtext[] {\n            ...,\n            _type == \"image\" => { \"dimensions\": asset->metadata.dimensions },\n            _type == \"video\" => { \"url\": asset->url, \"captionsUrl\": captions.asset->url }\n        },\n        \"nextProject\": select(nextProject->hiddenFromSite != true => nextProject->{\n            title,\n            \"slug\": slug.current\n        })\n    }\n": ProjectPageQueryResult;
   }
 }
