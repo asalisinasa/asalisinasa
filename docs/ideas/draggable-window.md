@@ -1,73 +1,71 @@
-# Идея 3. Интерактивное окно портфолио
+# Idea 3. Interactive portfolio window
 
-**Статус — проектирование.** Спецификация описывает будущее поведение. Основная интеракция сайта сосредоточена в одном окне. Референс — перетаскиваемые карточки [Neon](https://neon.com/).
+**Status — design.** This specification describes proposed behavior. The site's main interaction takes place in a single window. The draggable cards on [Neon](https://neon.com/) are a reference.
 
-## Где работает окно
+## Where the window is interactive
 
-Сохранить [LayoutWindow](../../src/widgets-ui/layout-window/layout-window.tsx) и его составные части. Интерактивность включить на [главной](../../src/app/(site)/page.tsx) и в [SystemStatus](../../src/app/_components/system-status/system-status.tsx) для 404, обычной и глобальной ошибки 500. Projects остаётся самостоятельной страницей. На экране одно окно, динамический стек слоёв не нужен.
+Keep [LayoutWindow](../../src/widgets-ui/layout-window/layout-window.tsx) and its constituent parts. Enable interaction on the [home page](../../src/app/(site)/page.tsx) and in [SystemStatus](../../src/app/_components/system-status/system-status.tsx) for 404 errors and both regular and global 500 errors. Projects remains a standalone page. One window is visible at a time, so a dynamic layer stack is unnecessary.
 
-| Проп | По умолчанию | Поведение |
+| Prop | Default | Behavior |
 | --- | --- | --- |
-| `draggable` | `false` | Включает интерактивный режим при подходящем размере экрана |
-| `tilt` | `true` | Позволяет наклон при перетаскивании |
-| `shakeInertia` | `true` | Продолжает быстрое покачивание после отпускания с постепенным затуханием |
-| `restoreOnDrag` | `true` | Позволяет вывести окно из развёрнутого режима перетаскиванием |
+| `draggable` | `false` | Enables interactive mode when the viewport is large enough |
+| `tilt` | `true` | Allows the window to tilt while dragging |
+| `shakeInertia` | `true` | Continues a rapid shake after release and gradually brings it to rest |
+| `restoreOnDrag` | `true` | Allows dragging a maximized window to restore its normal size |
 
-Без `draggable` сохраняется текущий статичный вариант. Параметры движения ниже — стартовые значения для проверки на реальных устройствах.
+Without `draggable`, keep the current static window. The motion values below are starting points for testing on real devices.
 
-## Шапка и кнопки
+## Title bar and controls
 
-![Три кнопки в покое и при взаимодействии в обоих цветовых режимах](window-controls.png)
+Use colors from the [site palette](../../src/ui/styles/variables/color-palette.css) and draw the icons with SVG strokes. Each dot is 12 px in diameter. Give each control its own non-overlapping hit target of at least 24 × 24 px. On touchscreens, enlarge the targets where the 40 px title bar allows.
 
-Схема увеличена. Цвета взяты из [палитры проекта](../../src/ui/styles/variables/color-palette.css). Предлагаемые знаки рисуются контурами SVG. Видимый диаметр точки — 12 px. Для каждой кнопки предусмотреть отдельную зону нажатия минимум 24 × 24 px без перекрытий. На сенсорном экране по возможности увеличить её в пределах шапки высотой 40 px.
-
-| Кнопка | Обычное окно | Компактная панель | На весь экран |
+| Button | Normal window | Compact bar | Maximized window |
 | --- | --- | --- | --- |
-| Розовая, круговая стрелка | По центру | Обычный размер по центру | Обычный размер по центру |
-| Песочная, минус или плюс | Свернуть | Восстановить обычный размер | Свернуть |
-| Зелёная, уголки наружу или внутрь | На весь экран | На весь экран | Восстановить обычный размер |
+| Pink, circular arrow | Center the window | Restore normal size and center it | Restore normal size and center it |
+| Sand, minus or plus | Minimize | Restore normal size | Minimize |
+| Green, outward or inward corners | Maximize | Maximize | Restore normal size |
 
-- При наведении на группу или фокусе внутри неё показывать сразу три знака. В покое показывать только точки. На планшете без hover предлагается показывать знаки постоянно, когда кнопки активны.
-- В [HeaderWindow](../../src/widgets-ui/layout-window/header-window.tsx) интерактивные точки становятся кнопками с `type="button"`. Названия действий на языке сайта — `Reset window`, `Minimize window`, `Maximize window`, `Restore window`. Скрывать от скринридера только SVG. Для мыши показывать подсказку с названием действия.
-- Свободная часть шапки служит ручкой. При наведении курсор `grab` и чуть сильнее тень, без сдвига. Во время движения курсор `grabbing`. Точки, Projects и вся область переключателя темы исключены из захвата и двойного клика.
-- Двойной клик по свободной части шапки повторяет действие зелёной кнопки. Одиночный клик сохраняет положение и режим. После перетаскивания не запускать действие клика.
+- Reveal all three icons when the group is hovered or contains focus. At rest, show the dots alone. On tablets without hover, keep the icons visible while the controls are enabled.
+- In [HeaderWindow](../../src/widgets-ui/layout-window/header-window.tsx), make the interactive dots buttons with `type="button"`. Use the site's English action labels: `Reset window`, `Minimize window`, `Maximize window`, and `Restore window`. Hide only the SVG from screen readers. Show a tooltip with the action label on mouse hover.
+- Use the empty part of the title bar as the drag handle. On hover, use the `grab` cursor and slightly deepen the shadow without shifting the window. While dragging, use `grabbing`. Exclude the dots, Projects, and the entire theme switcher area from dragging and double-click handling.
+- Double-clicking the empty part of the title bar performs the green button's action. A single click leaves the position and mode as they are. Suppress the click action after a drag.
 
-## Размеры и переходы
+## Sizes and transitions
 
-**Обычное окно.** Сохранить начальное центрирование и внутреннюю прокрутку. После первой загрузки проиграть CSS-анимацию появления от прозрачности 0 до 1 за 350 мс без задержки. Сохранить масштаб текста и расстояния между кнопками при гидратации. Базовые стили показывают содержимое даже при отключённых анимациях или JavaScript.
+**Normal window.** Keep the initial centered position and internal scrolling. On first load, run a CSS entrance animation from opacity 0 to 1 over 350 ms with no delay. Keep text size and button spacing stable during hydration. Base styles keep the content visible when animation or JavaScript is unavailable.
 
-**Компактная панель.** Мягко свернуть до высоты шапки и ширины 360–400 px. Стартовая ширина — 384 px, с проверкой места под Projects, тему, точки и захват. Сохранить верхнюю кромку и горизонтальный центр в пределах экрана. Один слабый отскок за ориентировочно 300 мс. Содержимое скрывается без вертикального сжатия букв. Панель можно перемещать. При восстановлении использовать её текущие верхнюю кромку и центр по X с поправкой на границы. Сохранить прокрутку.
+**Compact bar.** Minimize smoothly to the title bar height and a width of 360–400 px. Start at 384 px and check that Projects, the theme switcher, the dots, and a drag handle all fit. Keep the top edge and horizontal center within the viewport. Use a single gentle bounce over approximately 300 ms. Hide the contents without vertically compressing the text. The compact bar can be moved. When restoring, use its current top edge and horizontal center, adjusted for the viewport bounds. Preserve the scroll position.
 
-**На весь экран.** Занять видимую область без внешних отступов, скруглений и тени. Оставить внутренние отступы, безопасные зоны устройства и интерфейс браузера. Сохранить последнюю обычную геометрию, чтобы вернуть её зелёной кнопкой, двойным кликом или Escape.
+**Maximized window.** Fill the visible viewport with no outer margins, corner rounding, or shadow. Preserve internal padding, device safe areas, and browser chrome. Save the last normal position and size so the green button, a double-click, or Escape can restore them.
 
-**Захват развёрнутого окна.** При `restoreOnDrag` после смещения на 5 px восстановить обычный размер под указателем. Если захват был на 75% ширины шапки, сохранить эту долю в восстановленном окне. Продолжить тот же жест. При `restoreOnDrag={false}` исключить захват в этом режиме, оставить кнопки и двойной клик.
+**Dragging a maximized window.** With `restoreOnDrag`, restore the normal size under the pointer after 5 px of movement. If the drag began 75% of the way across the title bar, keep the pointer at the same relative position in the restored window. Continue the same gesture. With `restoreOnDrag={false}`, disable dragging in this mode while keeping the buttons and double-click available.
 
-**Сброс.** Розовая кнопка останавливает движение и восстанавливает обычный размер по центру без сброса внутренней прокрутки. После перезагрузки начинать с обычного окна по центру. Не записывать координаты в хранилища браузера.
+**Reset.** The pink button stops movement and restores the normal size and centered position while preserving the internal scroll position. After reload, start with the normal window centered. Keep window coordinates out of browser storage.
 
-## Перемещение и фон
+## Movement and background
 
-1. Захватить окно за свободную часть шапки. Повторный захват прерывает инерцию или возврат в текущей видимой позиции.
-2. Внутри границ следовать за указателем 1:1. Увеличить масштаб до 1,005 и усилить тень. Наклон зависит от горизонтальной скорости, ограничен ±1° и затухает при остановке даже до отпускания.
-3. У границ видимой области экрана добавить сопротивление. Во время жеста разрешить частичный выход за край, сохранив доступ к шапке. Не создавать прокрутку документа.
-4. После отпускания учесть инерцию до 30–50 px при быстром броске, при медленном движении дать точно поставить окно. Ограничить конечную позицию отступом 8 px от краёв. Если центр окна окажется в радиусе 20 px от центра экрана, мягко притянуть по обеим осям. За пределами радиуса сохранить ближайшую допустимую позицию. Исключить двойной отскок.
-5. При перемещении дать двум фоновым градиентам лёгкий параллакс в противоположную сторону. Предлагаемый предел смещения — 6–10 px. По завершении плавно вернуть фон. Сохранить исходные цвета и размеры в покое. Для проверки производительности двигать отдельный декоративный слой через transform, избегать пересчёта градиента на каждом кадре. Проверить расход памяти и края слоя на широких экранах.
-6. После нескольких быстрых смен направления при отпускании сохранить краткое затухающее покачивание в пределах доступного пространства. Обычный бросок сохраняет прежнюю инерцию. Повторный захват прерывает покачивание. `shakeInertia={false}` отключает этот эффект.
+1. Drag from the empty part of the title bar. Grabbing again interrupts inertia or the return animation at the current visible position.
+2. Within the bounds, follow the pointer 1:1, scale the window to 1.005, and deepen the shadow. Base the tilt on horizontal velocity, cap it at ±1°, and let it settle when movement stops even before release.
+3. Add resistance near the viewport edges. During a drag, allow the window to move partially offscreen while keeping the title bar reachable. Avoid introducing document scrolling.
+4. After release, allow 30–50 px of inertia for a quick flick and precise placement after a slow drag. Clamp the final position to an 8 px inset from the viewport edges. If the window center is within 20 px of the viewport center, gently snap it to the center on both axes. Outside that radius, keep the nearest valid position. Avoid a double bounce.
+5. Give both background gradients a slight parallax effect in the opposite direction while the window moves. Start with a maximum offset of 6–10 px. Ease the background back into place when movement ends. Preserve its original colors and dimensions at rest. For performance testing, move a separate decorative layer with `transform` to avoid recalculating the gradient on every frame. Check memory use and the layer edges on wide screens.
+6. If the pointer changes direction several times in quick succession before release, let the window briefly shake and settle within the available space. A normal flick keeps its usual inertia. Grabbing again interrupts the shake. `shakeInertia={false}` disables this effect.
 
-## Адаптивность и доступность
+## Responsive behavior and accessibility
 
-- Ниже 768 px оставить декоративные точки без фокуса и обработчиков, обычную прокрутку и статичный фон. При переходе на телефон вернуть обычную геометрию без потери прокрутки.
-- От 768 px поддержать мышь, перо и касания. Для планшетов предлагается включать захват, если в обычном режиме хотя бы по одной оси остаётся 64 px суммарного хода. На тесном планшете сохранить кнопки, если они помещаются. На десктопе от 1120 px активировать движение с учётом доступного места.
-- При изменении размеров экрана и содержимого пересчитывать границы. Если окно помещается, сохранить позицию. Иначе минимально сдвинуть его внутрь. При повороте устройства не оставлять недоступную шапку.
-- Ограничить `touch-action: none` и запрет выделения областью захвата при включённом перемещении. В [useForwardDocumentScroll](../../src/widgets-ui/layout-window/use-forward-document-scroll.ts) исключить жесты, начатые на ручке и элементах управления, из перенаправления прокрутки. Свайпы по полям и прокрутку внутри резюме сохранить.
-- Tab переводит фокус по доступным элементам. Enter и пробел активируют кнопки. При сворачивании убрать скрытое содержимое из порядка фокуса и дерева доступности, при необходимости перевести фокус на кнопку восстановления. Стрелки внутри переключателя темы продолжают переключать тему.
-- Для перемещения без удержания предлагается компактная кнопка `Move window` в шапке, доступная при наведении, фокусе и на планшете без hover. При активации показать четыре направления и кнопки подтверждения и отмены. Нажатия сдвигают окно на 10 px, стрелки клавиатуры делают то же самое, Shift со стрелками даёт шаг 50 px. В этом режиме отключить инерцию и прилипание, чтобы можно было сдвинуть окно на один шаг из центра. Enter подтверждает, Escape отменяет и возвращает начальную позицию. Вернуть фокус на кнопку. Вне режима не перехватывать стрелки.
-- При `prefers-reduced-motion: reduce` сохранить ручное перемещение с жёсткими границами, отключить параллакс, наклон, пружину, масштабирование, инерцию и анимированные переходы. Режимы менять мгновенно.
+- Below 768 px, keep the dots decorative, without focus or event handlers, and retain normal scrolling and a static background. When switching to a phone-sized viewport, restore the normal geometry and preserve the scroll position.
+- At 768 px and up, support mouse, pen, and touch. On tablets, enable dragging if the normal window has at least 64 px of total travel along either axis. On a cramped tablet, keep the buttons if they fit. On desktop at 1120 px and up, enable movement within the available space.
+- Recalculate bounds when the viewport or content changes size. Keep the current position if the window fits. Otherwise, move it inward by the shortest distance needed. Keep the title bar reachable when the device rotates.
+- Apply `touch-action: none` and disable text selection only on the drag handle while dragging is enabled. In [useForwardDocumentScroll](../../src/widgets-ui/layout-window/use-forward-document-scroll.ts), exclude gestures that start on the handle or the controls from scroll forwarding. Preserve swipes in the margins and scrolling inside the résumé.
+- Tab moves focus through the available elements. Enter and Space activate buttons. When minimizing, remove hidden content from the tab order and accessibility tree. Move focus to the restore button when needed. Arrow keys inside the theme switcher continue to change the theme.
+- For movement without holding a pointer, provide a compact `Move window` button in the title bar. The proposed behavior makes it available on hover, on focus, and on tablets without hover. Activation shows four directional controls and buttons to confirm or cancel. Each directional press moves the window by 10 px. The arrow keys do the same, and Shift plus an arrow key moves it by 50 px. Disable inertia and snapping in this mode so a single step away from the center stays in place. Enter confirms, and Escape cancels and restores the starting position. Return focus to the button. Leave arrow keys alone outside move mode.
+- With `prefers-reduced-motion: reduce`, keep manual movement within hard bounds and disable parallax, tilt, spring effects, scaling, inertia, and animated transitions. Switch modes instantly.
 
-## Реализация и проверка
+## Implementation and verification
 
-1. **Базовый вариант.** Зафиксировать скриншоты главной и 404, исходные размеры клиентских чанков, LCP и CLS. Сравнить обе темы на телефоне, планшете и десктопе. Проверить страницы ошибок в production-режиме.
-2. **Оболочка и управление.** Объявить Motion прямой зависимостью. Оставить содержимое серверным, изолировать жесты в клиентской оболочке. Хранить режим окна в React, координаты и скорость в Motion Values. Сохранить доступ к резюме, Projects, теме и действиям на страницах ошибок при недоступности анимаций.
-3. **Ввод и геометрия.** Проверить все переходы из таблицы, повторный захват на лету, отмену жеста, границы, центрирование, выключенные пропсы, поворот устройства и перенос компактной панели к нижнему краю. Проверить, что после восстановления видны шапка и содержимое.
-4. **Доступность.** Пройти сценарий клавиатурой, касанием и одиночными нажатиями без удержания. Проверить видимый фокус, названия кнопок, размер зон нажатия, масштаб страницы 200%, обе темы и reduced motion.
-5. **Профилирование.** Сравнить production-сборку с исходной на тех же устройствах. Проверить drag с параллаксом и без него, сворачивание и восстановление. Цель — укладываться в бюджет кадра экрана (16,7 мс при 60 Гц, 8,3 мс при 120 Гц). Проверить отсутствие принудительных перерасчётов layout в цикле движения, рендеров содержимого на каждый кадр, сдвига вёрстки при старте и непрерывной анимации в покое. Если параллакс вызывает пропуски кадров, сначала упростить слой и повторить измерение.
-6. **Финальная проверка.** Выполнить `npm run lint`, `npm run type-check`, `npm run build` и сравнить скриншоты с исходными. Размер изолированного импорта Motion не заменяет измерение веса реального маршрута.
+1. **Baseline.** Capture screenshots of the home and 404 pages and record the original client chunk sizes, LCP, and CLS. Compare both themes on phones, tablets, and desktops. Check error pages in production mode.
+2. **Shell and controls.** Declare Motion as a direct dependency. Keep the content server-rendered and isolate gestures in the client shell. Store the window mode in React and its position and velocity in Motion Values. Keep the résumé, Projects, theme switcher, and error-page actions accessible when animation is unavailable.
+3. **Input and geometry.** Verify every transition in the table, grabbing again while the window is still moving, canceling a gesture, bounds, centering, disabled props, device rotation, and dragging the compact bar to the bottom edge. Check that the title bar and contents are visible after restoring.
+4. **Accessibility.** Test with the keyboard, touch, and single presses without holding. Check visible focus, button labels, hit target sizes, 200% page zoom, both themes, and reduced motion.
+5. **Profiling.** Compare the production build against the baseline on the same devices. Test dragging with and without parallax, minimizing, and restoring. Stay within the display's frame budget of 16.7 ms at 60 Hz or 8.3 ms at 120 Hz. Check for forced layout during movement, content re-renders, layout shifts at startup, and continuous animation at rest. If parallax drops frames, simplify the layer first, then measure again.
+6. **Final checks.** Run `npm run lint`, `npm run type-check`, and `npm run build`, then compare the screenshots against the baseline. Measure the actual route size as well as the isolated Motion import.
