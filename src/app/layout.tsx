@@ -9,7 +9,15 @@ import type { SiteSettings } from "@/sanity/types";
 import { ThemeProvider } from "@/ui/theme";
 import { DisableDraftMode } from "@/widgets-ui/disable-draft-mode";
 
+import { siteUrl } from "./_lib/site-url";
 import "./globals.css";
+
+const defaultSiteSettings: SiteSettings = {
+  name: "Alina Stepanova",
+  title: "Alina Stepanova",
+  description:
+    "Alina Stepanova — Senior Frontend Engineer, React/TypeScript/Next.js, AI-assisted workflows, design systems, accessibility and performance."
+};
 
 async function getSiteSettings(): Promise<SiteSettings | null> {
   const { data } = await sanityFetch({
@@ -68,15 +76,42 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings();
-  if (!settings) {
-    return { icons: faviconIcons };
-  }
+  const settings = (await getSiteSettings()) ?? defaultSiteSettings;
 
   return {
+    metadataBase: new URL(siteUrl),
     title: settings.title,
     description: settings.description,
-    icons: faviconIcons
+    alternates: { canonical: "/" },
+    icons: faviconIcons,
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: settings.name,
+      title: settings.title,
+      description: settings.description,
+      images: [
+        {
+          url: "/opengraph-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.title,
+      description: settings.description,
+      images: [
+        {
+          url: "/twitter-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+        }
+      ]
+    }
   };
 }
 

@@ -39,6 +39,8 @@
 }
 
 .bar {
+  --control-width: 24px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -103,4 +105,221 @@
   flex-shrink: 0;
   padding-bottom: var(--spacing-x-large);
   font-family: var(--mono);
+}
+
+.glow {
+  display: none;
+  position: fixed;
+  inset: -10px;
+  pointer-events: none;
+  background: var(--page-background);
+}
+
+@media (--md) {
+  .layoutWindow[data-interactive] .dots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--control-width);
+    justify-items: center;
+    gap: 0;
+    margin-inline: -6px -10px;
+  }
+
+  :global(body):has(.glow) {
+    overflow: clip;
+    padding: 0;
+  }
+
+  :global(div):has(> .glow) {
+    height: 100dvh;
+  }
+
+  .layoutWindow[data-mode="normal"] {
+    max-height: calc(100dvh - var(--space-page));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glow {
+      display: block;
+    }
+
+    :global(body):has(.glow) {
+      background: var(--bg);
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layoutWindow[data-interactive] {
+    animation: enter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: box-shadow var(--transition-fast);
+  }
+}
+
+.layoutWindow[data-mode="minimized"]::before {
+  display: none;
+}
+
+.layoutWindow[data-mode="maximized"] {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.layoutWindow:not([data-mode="maximized"]):has(.handle[data-draggable]:hover) {
+  box-shadow:
+    var(--shadow),
+    0 8px 20px var(--shadow-color);
+}
+
+.layoutWindow[data-interactive][data-dragging] {
+  box-shadow:
+    0 28px 72px var(--shadow-color),
+    0 12px 32px var(--shadow-color);
+  cursor: grabbing;
+}
+
+.bar[data-window-bar] {
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+}
+
+.handle {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.handle[data-draggable] {
+  cursor: grab;
+  touch-action: none;
+}
+
+[data-dragging] .handle {
+  cursor: grabbing;
+}
+
+.controls,
+.mover,
+.moveActions {
+  display: flex;
+  align-items: center;
+}
+
+.controls {
+  margin-inline: -6px -10px;
+}
+
+.controls button,
+.mover button {
+  display: grid;
+  place-items: center;
+  width: var(--control-width);
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  background: transparent;
+  cursor: pointer;
+}
+
+.controls svg,
+.mover svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.controls .dotPink {
+  color: var(--pink-dark);
+}
+
+.controls .dotGreen {
+  color: var(--green-dark);
+}
+
+.controls .dotSand {
+  color: light-dark(var(--text-strong), var(--sand-dark));
+}
+
+.mover {
+  position: absolute;
+  left: 90px;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .bar {
+    --control-width: 28px;
+  }
+
+  .controls button {
+    height: 36px;
+  }
+
+  .mover {
+    left: 100px;
+  }
+}
+
+.mover svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.mover button {
+  width: 32px;
+  color: var(--muted);
+}
+
+.mover:not(:has(:focus-visible)) .moveTrigger {
+  opacity: 0;
+}
+
+.mover button:hover,
+.moveTrigger[aria-expanded="true"] {
+  background: var(--divider);
+  color: var(--text-strong);
+}
+
+@media (hover: hover) {
+  .controls:not(:hover, :has(:focus-visible)) path {
+    opacity: 0;
+  }
+}
+
+.bar:has(.moveActions) > :not(.mover) {
+  visibility: hidden;
+}
+
+.mover:has(.moveActions) {
+  inset: 0;
+  justify-content: center;
+  gap: var(--spacing-small);
+}
+
+.moveActions {
+  gap: var(--spacing-2x-small);
+  pointer-events: auto;
+}
+
+.moveActions button:nth-last-child(2) {
+  color: var(--green-dark);
+  background: var(--green-soft);
+}
+
+.moveActions button:last-child {
+  color: var(--pink-dark);
+  background: var(--pink-soft);
 }

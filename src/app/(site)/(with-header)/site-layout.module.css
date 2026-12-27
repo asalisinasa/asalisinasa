@@ -1,0 +1,76 @@
+.page > main {
+  width: min(100% - var(--page-padding-inline) * 2, var(--page-max-width));
+  margin-inline: auto;
+}
+
+.page {
+  --navigation-padding-start: var(--spacing-x-small);
+  --navigation-padding-end: var(--spacing-x-small);
+  --navigation-height: calc(
+    var(--navigation-padding-start) + var(--size-bar-height) +
+      var(--navigation-padding-end) + env(safe-area-inset-top)
+  );
+
+  display: flow-root;
+}
+
+.navigation {
+  position: sticky;
+  inset-block-start: calc(-1 * var(--navigation-height));
+  z-index: 1;
+  margin-block-start: calc(-1 * env(safe-area-inset-top));
+  margin-inline: calc(-1 * env(safe-area-inset-left)) calc(-1 * env(safe-area-inset-right));
+  padding-block-start: calc(var(--navigation-padding-start) + env(safe-area-inset-top));
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.navigation[data-past-header="true"] {
+  background-color: light-dark(rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.3));
+}
+
+.navigation:is([data-pinned="true"], :has(:focus-visible)) {
+  inset-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation {
+    transition:
+      inset-block-start var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+}
+
+.navigationContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  min-height: calc(var(--size-bar-height) + var(--navigation-padding-end));
+  gap: var(--spacing-x-large);
+  padding-inline: var(--page-padding-inline);
+  padding-block-end: var(--navigation-padding-end);
+
+  @media (--lg) {
+    padding-inline: var(--spacing-5x-large);
+  }
+}
+
+.navigationContent > :only-child {
+  margin-inline-start: auto;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-bar-height);
+  color: var(--green-dark);
+}
+
+.homeLink:hover {
+  color: var(--link-highlight-color);
+}

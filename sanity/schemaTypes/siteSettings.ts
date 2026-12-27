@@ -24,6 +24,13 @@ export const siteSettings = defineType({
             rows: 3,
             validation: (r) => r.required(),
         }),
+        defineField({
+            name: "hideProjectsPage",
+            title: "Hide Projects page",
+            type: "boolean",
+            description: "Publish this change to hide the project index. Individual projects have their own visibility setting.",
+            initialValue: false,
+        }),
     ],
     preview: { select: { title: "name" } },
 });

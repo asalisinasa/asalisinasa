@@ -22,13 +22,12 @@
   --link-offset: var(--terminal-padding-inline);
 
   display: grid;
-  grid-template-columns: var(--size-index) minmax(
-      var(--size-label-min),
-      var(--size-label-max)
-    ) minmax(0, 1fr);
+  grid-template-columns: var(--size-index) minmax(var(--size-label-min),
+      var(--size-label-max)) minmax(0, 1fr);
   gap: var(--spacing-large);
   align-items: baseline;
   padding: var(--spacing-2x-small) 0;
+  color: var(--link-interaction-color, var(--green));
   text-underline-offset: 0.2em;
   width: calc(100% + var(--link-offset) * 2);
   margin-left: calc(-1 * var(--link-offset));
@@ -47,21 +46,12 @@
 .linkLabel {
   display: flex;
   gap: var(--spacing-3x-small);
-  color: var(--green);
   text-decoration: underline;
   white-space: nowrap;
-  transition:
-    color var(--transition-fast),
-    border-color var(--transition-fast);
 
   svg {
     min-width: 24px;
   }
-}
-
-.link:hover .linkLabel,
-.link:focus-visible .linkLabel {
-  color: var(--pink);
 }
 
 @keyframes entry-in {

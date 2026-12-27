@@ -2,6 +2,13 @@ import { defineField } from "sanity";
 
 export const sectionTerminalFields = [
     defineField({
+        name: "hiddenFromSite",
+        title: "Hide from website",
+        type: "boolean",
+        description: "Publish this change to hide this section from the website.",
+        initialValue: false,
+    }),
+    defineField({
         name: "slug",
         title: "Slug",
         type: "slug",

@@ -1,0 +1,194 @@
+.main {
+  padding-block-end: clamp(2.5rem, 8vw, 6rem);
+  overflow-wrap: anywhere;
+}
+
+.allProjects,
+.nextLabel {
+  font: var(--font-weight-semibold) var(--font-size-small) /
+    var(--line-height-tight) var(--mono);
+}
+
+.project {
+  display: grid;
+  gap: clamp(2rem, 7vw, 5rem);
+  padding-block: clamp(2rem, 7vw, 6rem);
+}
+
+.hero {
+  display: grid;
+  gap: var(--spacing-2x-large);
+}
+
+.allProjects {
+  justify-self: start;
+  color: var(--link-interaction-color, var(--green-dark));
+}
+
+.title {
+  max-width: 22ch;
+  color: var(--text-strong);
+  font-size: clamp(2.25rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 2.6vw, 1.5rem);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-small);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-tag-min-height);
+  padding: var(--spacing-4x-small) var(--spacing-small);
+  border: var(--border-width-small) solid var(--green-border);
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  color: var(--green);
+  font-size: var(--font-size-small);
+}
+
+.tagPink {
+  border-color: var(--pink-soft);
+  color: var(--pink-dark);
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  margin-top: clamp(0.5rem, 3vw, 2rem);
+  border: var(--border-width-small) solid var(--terminal-border);
+  border-radius: var(--radius);
+  background-color: var(--terminal-border);
+}
+
+.body,
+.builtWith {
+  width: min(100%, 66ch);
+  margin-inline: auto;
+  font-size: var(--font-size-body);
+}
+
+.body {
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.summary > * + *,
+.body > * + * {
+  margin-block-start: 1em;
+}
+
+.body :is(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.body :is(h2, h3, h4, h5, h6) {
+  color: var(--text-strong);
+  line-height: var(--line-height-tight);
+}
+
+.body > :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-block-start: 1.7em;
+}
+
+.summary ul,
+.body ul {
+  list-style: disc;
+}
+
+.summary :is(ul, ol),
+.body :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.summary a,
+.body a {
+  color: var(--link-interaction-color, var(--pink-dark));
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.body blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--spacing-x-large);
+  border-inline-start: var(--border-width-medium) solid var(--green-border);
+  color: var(--muted);
+}
+
+.body code {
+  font-family: var(--mono);
+}
+
+.builtWith {
+  display: grid;
+  gap: var(--spacing-x-large);
+  padding-block: clamp(var(--spacing-3x-large), 5vw, var(--spacing-5x-large));
+  border-block: var(--border-width-small) solid var(--terminal-border);
+}
+
+.builtWithTitle {
+  color: var(--text-strong);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: var(--line-height-tight);
+}
+
+.technologyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-small);
+}
+
+.technology {
+  padding: var(--spacing-4x-small) var(--spacing-small);
+  border: var(--border-width-small) solid var(--green-border);
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font: var(--font-weight-semibold) var(--font-size-small) /
+    var(--line-height-tight) var(--mono);
+}
+
+.nextProject {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-x-small) var(--spacing-x-large);
+  align-items: center;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: var(--border-width-small) solid
+    var(--link-interaction-color, var(--terminal-border));
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  transition: border-color var(--transition-fast);
+}
+
+.nextLabel {
+  color: var(--green-dark);
+}
+
+.nextTitle {
+  grid-column: 1;
+  color: var(--text-strong);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.nextArrow {
+  grid-area: 1 / 2 / span 2;
+  color: var(--link-interaction-color, var(--green-dark));
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  transition: color var(--transition-fast);
+}

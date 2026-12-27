@@ -146,3 +146,23 @@ Do not modify without care:
 ### 11. Project Learnings
 
 Accumulated corrections. When the user corrects an approach, append a one-line concrete rule here before ending the session. Tighten an existing line instead of adding a duplicate.
+
+- For portfolio case studies spanning related sites, review all named sites and their shared user journeys across contributors.
+- Place project tags above the case study title in place of breadcrumbs.
+- On the Projects index, align cards to even rows and stretch the final row to fill the container.
+- Reveal and clear Projects card borders from top left to bottom right. Finish drawing even after early exit, then clear only after both hover and keyboard focus have ended. End the light-mode stroke with a pastel pink from the palette.
+- Keep the project header borderless with 8 px vertical padding and `backdrop-filter: blur(2px)`. Let it scroll out with the page before animating its return on upward scroll. Use the 30% opaque theme background only after scrolling past the header height.
+- Use a 36 × 36 px logo for the project header’s Home link, with Home as its accessible name.
+- Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline.
+- Ground portfolio write-ups in the project repositories and commit history. Use three or four compact `About the project` paragraphs with concrete examples of the work, followed by a `Built with` list.
+- Use the site palette for theme-dependent backgrounds behind transparent project covers.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

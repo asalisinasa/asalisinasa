@@ -1,24 +1,29 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 
 import { sanityFetch } from "@/sanity/lib/live";
-import { homePageUpdatedAtQuery } from "@/sanity/queries";
-import type { HomePageUpdatedAt } from "@/sanity/types";
+import { sitemapQuery } from "@/sanity/queries";
+import type { SitemapData } from "@/sanity/types";
 
 import { siteUrl } from "./_lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+
   const { data } = await sanityFetch({
-    query: homePageUpdatedAtQuery,
+    query: sitemapQuery,
     tags: [
       "siteSettings",
       "pageHome",
       "profile",
       "whoamiSection",
-      "tagGroupsSection"
+      "tagGroupsSection",
+      "project"
     ],
+    perspective: "published",
     stega: false
   });
-  const updatedAt = data as HomePageUpdatedAt | null;
+  const updatedAt = data as SitemapData | null;
   const timestamps = [
     ...(updatedAt?.documents ?? []),
     ...(updatedAt?.sections ?? [])
@@ -29,10 +34,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? new Date(Math.max(...timestamps))
     : undefined;
 
-  return [
-    {
-      url: `${siteUrl}/`,
-      lastModified
-    }
-  ];
+  return updatedAt?.homeHidden ? [] : [{ url: `${siteUrl}/`, lastModified }];
 }

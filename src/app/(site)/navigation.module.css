@@ -1,0 +1,10 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-x-small);
+  min-height: var(--size-bar-height);
+  padding-inline: var(--spacing-small);
+  color: var(--link-interaction-color, var(--green-dark));
+  font: var(--font-weight-semibold) var(--font-size-small) /
+    var(--line-height-tight) var(--mono);
+}

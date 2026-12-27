@@ -29,7 +29,7 @@ export function SystemStatus({
 
   return (
     <Container>
-      <LayoutWindow>
+      <LayoutWindow draggable>
         <LayoutWindow.Header>
           <ThemeToggle />
         </LayoutWindow.Header>
@@ -49,7 +49,7 @@ export function SystemStatus({
                 digest: {digest}
               </p>
             ) : null}
-            {children ? <div className={styles.actions} title="Go to the homepage">{children}</div> : null}
+            {children ? <div className={styles.actions}>{children}</div> : null}
           </TerminalSection>
         </LayoutWindow.Main>
       </LayoutWindow>

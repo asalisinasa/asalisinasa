@@ -1,4 +1,8 @@
+// import Link from "next/link";
+import { notFound } from "next/navigation";
+
 import { sanityFetch } from "@/sanity/lib/live";
+// import { projectsPath } from "@/sanity/project-path";
 import { homePageQuery } from "@/sanity/queries";
 import type { HomePage, HomePageSection } from "@/sanity/types";
 import { Container } from "@/ui/container";
@@ -11,7 +15,7 @@ import { SectionTerminalHero } from "./_sections/section-terminal-hero/section-t
 // import { FocusSection } from "./_sections/focus/focus-section";
 // import { StatusSection } from "./_sections/status/status-section";
 // import { UptimeSection } from "./_sections/uptime/uptime-section";
-// import { WorkSection } from "./_sections/work/work-section";
+// import styles from "./navigation.module.css";
 
 function renderHomeSection(section: HomePageSection) {
   switch (section._type) {
@@ -44,9 +48,11 @@ function renderHomeSection(section: HomePageSection) {
 export default async function Home() {
   const { data } = await sanityFetch({
     query: homePageQuery,
-    tags: ["pageHome", "profile", "whoamiSection", "tagGroupsSection"]
+    tags: ["siteSettings", "pageHome", "profile", "whoamiSection", "tagGroupsSection"]
   });
   const page = data as HomePage | null;
+  if (page?.homeHidden) notFound();
+
   const profile = page?.profile ?? null;
   const sections = page?.sections ?? [];
 
@@ -56,17 +62,19 @@ export default async function Home() {
 
   return (
     <Container>
-      <LayoutWindow>
+      <LayoutWindow draggable>
         <LayoutWindow.Header>
+          {/* {!page.projectsHidden && (
+            <Link className={styles.link} href={projectsPath}>
+              Projects
+            </Link>
+          )} */}
           <ThemeToggle />
         </LayoutWindow.Header>
         <LayoutWindow.Main>
           {sections.map((section) => renderHomeSection(section))}
 
           {/* {profile?.uptime && <UptimeSection uptime={profile.uptime} />} */}
-          {/* {profile?.featuredProjects?.length && (
-                        <WorkSection title="ls ~/selected-work/" projects={profile.featuredProjects} />
-                    )} */}
           {/* {profile?.currentFocus && <FocusSection currentFocus={profile.currentFocus} />} */}
           {/* {profile?.status && <StatusSection status={profile.status} />} */}
           {profile?.links?.length ? (
