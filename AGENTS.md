@@ -157,6 +157,7 @@ Accumulated corrections. When the user corrects an approach, append a one-line c
 - Ground portfolio write-ups in the project repositories and commit history. Use three or four compact `About the project` paragraphs with concrete examples of the work, followed by a `Built with` list.
 - Use the site palette for theme-dependent backgrounds behind transparent project covers.
 - Collapse the theme switcher when the pointer leaves after a click. Keep it open for keyboard focus and touch selection.
+- Serve project detail pages at `/projects/[slug]` and return 404 for the old `/project/[slug]` route.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

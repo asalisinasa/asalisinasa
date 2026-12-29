@@ -65,8 +65,6 @@ const bodyComponents: PortableTextComponents = {
 };
 
 const getProject = cache(async (slug: string): Promise<ProjectPage> => {
-  if (process.env.NODE_ENV === "production") notFound();
-
   const { data } = await sanityFetch({
     query: projectPageQuery,
     params: { slug },
@@ -150,7 +148,7 @@ export default async function Project({ params }: Props) {
     <main className={styles.main}>
       <article className={styles.project}>
         <header className={styles.hero}>
-          {!projectsHidden && (
+          {process.env.NODE_ENV !== "production" && !projectsHidden && (
             <Link className={styles.allProjects} href={projectsPath}>
               <span aria-hidden="true">←</span> All Projects
             </Link>

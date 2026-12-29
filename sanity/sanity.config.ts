@@ -24,7 +24,7 @@ export default defineConfig({
             resolve: {
                 mainDocuments: defineDocuments([
                     {
-                        route: "/project/:slug",
+                        route: "/projects/:slug",
                         filter: '_type == "project" && slug.current == $slug',
                     },
                 ]),

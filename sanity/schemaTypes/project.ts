@@ -11,7 +11,7 @@ export const project = defineType({
             title: "Slug",
             type: "slug",
             options: { source: "title" },
-            description: "URL segment in /project/<slug>/",
+            description: "URL segment in /projects/<slug>/",
             validation: (r) =>
                 r.required().custom((slug) => {
                     if (!slug) return true;
