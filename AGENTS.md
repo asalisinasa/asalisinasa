@@ -156,6 +156,7 @@ Accumulated corrections. When the user corrects an approach, append a one-line c
 - Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline.
 - Ground portfolio write-ups in the project repositories and commit history. Use three or four compact `About the project` paragraphs with concrete examples of the work, followed by a `Built with` list.
 - Use the site palette for theme-dependent backgrounds behind transparent project covers.
+- Collapse the theme switcher when the pointer leaves after a click. Keep it open for keyboard focus and touch selection.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

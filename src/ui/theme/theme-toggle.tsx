@@ -77,8 +77,9 @@ export function ThemeToggle() {
             name="theme"
             value={theme}
             aria-label={THEME_LABELS[theme]}
-            checked={mounted && preference === theme}
+            checked={preference === theme}
             disabled={!mounted}
+            onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
             onChange={() => setPreference(theme)}
             onKeyDown={(event) => handleKeyDown(event, theme)}
           />
