@@ -9,9 +9,11 @@ import { LayoutWindow } from "@/widgets-ui/layout-window";
 import styles from "./site-window.module.css";
 
 export function SiteWindow({
+  navigation,
   header,
   children
 }: {
+  navigation: ReactNode;
   header: ReactNode;
   children: ReactNode;
 }) {
@@ -21,7 +23,9 @@ export function SiteWindow({
   return (
     <Container className={overlay ? styles.overlay : undefined}>
       <LayoutWindow draggable overlayRoute={overlay ? pathname : undefined}>
-        <LayoutWindow.Header>{header}</LayoutWindow.Header>
+        <LayoutWindow.Header navigation={navigation}>
+          {header}
+        </LayoutWindow.Header>
         <LayoutWindow.Main overlay={overlay}>{children}</LayoutWindow.Main>
       </LayoutWindow>
     </Container>

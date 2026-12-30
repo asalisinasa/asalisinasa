@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "autoPort": true
+    },
+    {
+      // Studio sign-in only works on origins allowed in the Sanity project.
+      "name": "studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "studio:dev", "--", "--port", "3333"],
+      "port": 3333,
+      "autoPort": false,
+      // Public id, so Studio also starts in a worktree without sanity/.env.
+      "env": { "SANITY_STUDIO_PROJECT_ID": "0ojb0k3g" }
+    },
+    {
+      // Serves the last production build: run `npm run build` first.
+      "name": "web-production",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--", "-p", "3001"],
+      "port": 3001,
+      "autoPort": true
+    }
+  ]
+}

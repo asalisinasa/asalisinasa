@@ -46,6 +46,16 @@ export const homePageQuery = defineQuery(`
     ${homePage} {
         ${pageVisibility},
         title,
+        "navigation": ${siteSettings}.navigation[] {
+            _type,
+            _key,
+            label,
+            "href": select(
+                _type == "navigationPage" => path,
+                _type == "navigationUrl" => url,
+                _type == "navigationFile" => file.asset->url + "?dl="
+            )
+        },
         "sections": (sections[]->)[defined(_id) && ${visibleOnSite}] {
             _type,
             _id,

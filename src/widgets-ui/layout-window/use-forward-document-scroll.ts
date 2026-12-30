@@ -40,7 +40,12 @@ export function useForwardDocumentScroll(
 
     const onWheel = (event: WheelEvent): void => {
       const scroller = getScroller();
-      if (!scroller || event.ctrlKey || isNodeInside(scroller, event.target)) {
+      if (
+        !scroller ||
+        event.ctrlKey ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        isNodeInside(scroller, event.target)
+      ) {
         return;
       }
 
