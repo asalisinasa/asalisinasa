@@ -153,7 +153,7 @@ Accumulated corrections. When the user corrects an approach, append a one-line c
 - Reveal and clear Projects card borders from top left to bottom right. Finish drawing even after early exit, then clear only after both hover and keyboard focus have ended. End the light-mode stroke with a pastel pink from the palette.
 - Keep the project header borderless with 8 px vertical padding and `backdrop-filter: blur(2px)`. Let it scroll out with the page before animating its return on upward scroll. Use the 30% opaque theme background only after scrolling past the header height.
 - Use a 36 × 36 px logo for the project header’s Home link, with Home as its accessible name.
-- Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline.
+- Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline. Let links in project article bodies inherit the surrounding text color at rest.
 - Ground portfolio write-ups in the project repositories and commit history. Use three or four compact `About the project` paragraphs with concrete examples of the work, followed by a `Built with` list.
 - Use the site palette for theme-dependent backgrounds behind transparent project covers.
 - Collapse the theme switcher when the pointer leaves after a click. Keep it open for keyboard focus and touch selection.

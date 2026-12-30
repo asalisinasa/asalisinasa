@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+import { getExternalLinkProps } from "@/app/_lib/external-link";
 import { sanityDataset, sanityProjectId } from "@/sanity/env";
 import { sanityFetch } from "@/sanity/lib/live";
 import { projectPath, projectsPath } from "@/sanity/project-path";
@@ -21,7 +22,21 @@ const imageBuilder = createImageUrlBuilder({
 const coverWidth = 1600;
 const coverHeight = 900;
 
+const summaryComponents: PortableTextComponents = {
+  marks: {
+    link: ({ children, value }) => {
+      const href = value?.href;
+      return (
+        <a href={href} {...getExternalLinkProps(href)}>
+          {children}
+        </a>
+      );
+    }
+  }
+};
+
 const bodyComponents: PortableTextComponents = {
+  ...summaryComponents,
   block: {
     h1: ({ children }) => <h2>{children}</h2>
   },
@@ -174,7 +189,10 @@ export default async function Project({ params }: Props) {
           {description?.trim() && (
             <div className={styles.summary}>
               {descriptionBlocks ? (
-                <PortableText value={descriptionBlocks} />
+                <PortableText
+                  value={descriptionBlocks}
+                  components={summaryComponents}
+                />
               ) : (
                 <p>{description}</p>
               )}
