@@ -13,7 +13,7 @@
   background: var(--theme-control-bg);
 }
 
-.toggle:is(:hover, :has(.input:focus-visible)) {
+.toggle:is(:hover, [data-held-open], :has(.input:focus-visible)) {
   --expanded: 1;
   --inactive-visibility: visible;
 }

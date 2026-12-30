@@ -1,6 +1,7 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
+import { useRef, useState } from "react";
 
 import { IconDark, IconLight, IconSystem } from "@/ui/icons";
 
@@ -8,6 +9,8 @@ import { THEME_PREFERENCES, type ThemePreference } from "./theme";
 import { useTheme } from "./theme-provider";
 
 import styles from "./theme-toggle.module.css";
+
+const COLLAPSE_DELAY_MS = 500;
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: "Use system theme",
@@ -27,6 +30,29 @@ export function ThemeToggle() {
     actions: { setPreference },
     meta: { mounted }
   } = useTheme();
+  const [heldOpen, setHeldOpen] = useState(false);
+  const collapseTimer = useRef<number | undefined>(undefined);
+
+  const handlePointerEnter = (event: PointerEvent) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+
+    window.clearTimeout(collapseTimer.current);
+    setHeldOpen(true);
+  };
+
+  const handlePointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+
+    window.clearTimeout(collapseTimer.current);
+    collapseTimer.current = window.setTimeout(
+      () => setHeldOpen(false),
+      COLLAPSE_DELAY_MS
+    );
+  };
 
   const handleKeyDown = (
     event: KeyboardEvent<HTMLInputElement>,
@@ -63,7 +89,12 @@ export function ThemeToggle() {
   };
 
   return (
-    <fieldset className={styles.toggle}>
+    <fieldset
+      className={styles.toggle}
+      data-held-open={heldOpen || undefined}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
       <legend className={styles.legend}>Color theme</legend>
       {THEME_PREFERENCES.map((theme) => (
         <label
