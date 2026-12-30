@@ -13,6 +13,7 @@ interface LayoutWindowProps {
   tilt?: boolean;
   shakeInertia?: boolean;
   restoreOnDrag?: boolean;
+  overlayRoute?: string;
 }
 
 function LayoutWindowRoot({

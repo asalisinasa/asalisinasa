@@ -1,9 +1,12 @@
 import { defineField, defineType, getPublishedId } from "sanity";
 
+import { seoGroup } from "./seo";
+
 export const project = defineType({
     name: "project",
     type: "document",
     title: "Project",
+    groups: [seoGroup],
     fieldsets: [{ name: "hero", title: "Hero" }],
     fields: [
         defineField({
@@ -140,6 +143,15 @@ export const project = defineType({
             of: [{ type: "string" }],
             options: { layout: "tags" },
         }),
+        defineField({
+            name: "showInSearch",
+            title: "Show in search engines",
+            type: "boolean",
+            description: "Publish this change to remove noindex and add the project to the sitemap.",
+            group: "seo",
+            initialValue: false,
+        }),
+        defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
     ],
     preview: { select: { title: "title", subtitle: "slug.current", media: "hero" } },
 });

@@ -7,14 +7,27 @@ import { WindowContext } from "./window-context";
 
 import styles from "./layout-window.module.css";
 
-export function MainWindow({ children }: { children: ReactNode }) {
-  const scrollerRef = useRef<HTMLElement>(null);
+export function MainWindow({
+  children,
+  overlay = false
+}: {
+  children: ReactNode;
+  overlay?: boolean;
+}) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const minimized = use(WindowContext)?.mode === "minimized";
-  useForwardDocumentScroll(scrollerRef, minimized);
+  useForwardDocumentScroll(scrollerRef, minimized || overlay);
 
   return (
-    <main ref={scrollerRef} className={styles.body} inert={minimized}>
+    <div
+      ref={scrollerRef}
+      role={overlay ? "region" : "main"}
+      aria-label={overlay ? "Profile" : undefined}
+      className={styles.body}
+      data-window-body=""
+      inert={minimized}
+    >
       {children}
-    </main>
+    </div>
   );
 }

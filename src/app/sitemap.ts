@@ -2,10 +2,15 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 
 import { sanityFetch } from "@/sanity/lib/live";
+import { projectPath } from "@/sanity/project-path";
 import { sitemapQuery } from "@/sanity/queries";
 import type { SitemapData } from "@/sanity/types";
 
 import { siteUrl } from "./_lib/site-url";
+
+function isCanonical(url: string, canonicalUrl: string | null | undefined) {
+  return !canonicalUrl || canonicalUrl === url;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
@@ -34,5 +39,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? new Date(Math.max(...timestamps))
     : undefined;
 
-  return updatedAt?.homeHidden ? [] : [{ url: `${siteUrl}/`, lastModified }];
+  const homeUrl = `${siteUrl}/`;
+  const showHome =
+    !updatedAt?.homeHidden &&
+    !updatedAt?.homeHiddenFromSearch &&
+    isCanonical(homeUrl, updatedAt?.homeCanonicalUrl);
+  const projects = (updatedAt?.projects ?? []).flatMap(
+    ({ slug, canonicalUrl, _updatedAt }) => {
+      const url = `${siteUrl}${projectPath(slug)}`;
+      return isCanonical(url, canonicalUrl)
+        ? [{ url, lastModified: _updatedAt }]
+        : [];
+    }
+  );
+
+  return [...(showHome ? [{ url: homeUrl, lastModified }] : []), ...projects];
 }

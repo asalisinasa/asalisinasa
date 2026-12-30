@@ -9,6 +9,7 @@ import type { SiteSettings } from "@/sanity/types";
 import { ThemeProvider } from "@/ui/theme";
 import { DisableDraftMode } from "@/widgets-ui/disable-draft-mode";
 
+import { getShareImages } from "./_lib/seo";
 import { siteUrl } from "./_lib/site-url";
 import "./globals.css";
 
@@ -16,7 +17,8 @@ const defaultSiteSettings: SiteSettings = {
   name: "Alina Stepanova",
   title: "Alina Stepanova",
   description:
-    "Alina Stepanova — Senior Frontend Engineer, React/TypeScript/Next.js, AI-assisted workflows, design systems, accessibility and performance."
+    "Alina Stepanova — Senior Frontend Engineer, React/TypeScript/Next.js, AI-assisted workflows, design systems, accessibility and performance.",
+  shareImage: null
 };
 
 async function getSiteSettings(): Promise<SiteSettings | null> {
@@ -77,6 +79,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = (await getSiteSettings()) ?? defaultSiteSettings;
+  const shareImages = getShareImages(settings.shareImage);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -90,7 +93,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.name,
       title: settings.title,
       description: settings.description,
-      images: [
+      images: shareImages ?? [
         {
           url: "/opengraph-image.png",
           width: 1200,
@@ -103,7 +106,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: settings.title,
       description: settings.description,
-      images: [
+      images: shareImages ?? [
         {
           url: "/twitter-image.png",
           width: 1200,

@@ -114,9 +114,16 @@
   padding-inline-start: 1.5em;
 }
 
+.summary a {
+  color: var(--link-interaction-color, var(--pink-dark));
+}
+
+.body a {
+  color: var(--link-interaction-color, inherit);
+}
+
 .summary a,
 .body a {
-  color: var(--link-interaction-color, var(--pink-dark));
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }

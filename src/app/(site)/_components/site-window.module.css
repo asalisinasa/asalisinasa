@@ -1,0 +1,13 @@
+.overlay {
+  position: fixed;
+  inset: 0 0 env(safe-area-inset-bottom);
+  z-index: 2;
+  height: auto;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+/* A not-found response can keep the shared layout while replacing the page. */
+:global(body):not(:has([data-site-with-header])) .overlay {
+  display: none;
+}

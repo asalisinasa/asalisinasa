@@ -6,6 +6,23 @@ export type PageVisibility = {
   projectsHidden: boolean;
 };
 
+export type ImageWithAlt = Partial<SanityImageObject> & { alt?: string };
+
+export type Seo = {
+  title: string | null;
+  description: string | null;
+  socialTitle: string | null;
+  socialDescription: string | null;
+  shareImage: ImageWithAlt | null;
+  canonicalUrl: string | null;
+  noFollow: boolean;
+};
+
+type SearchSettings = {
+  seo: Seo | null;
+  showInSearch: boolean;
+};
+
 export type ProfileLink = {
   label: string;
   href: string;
@@ -33,9 +50,10 @@ export type ProjectSummary = Pick<Project, "title" | "description"> & {
   hero: ProjectPage["hero"];
 };
 
-export type ProjectsPage = PageVisibility & {
-  projects: ProjectSummary[];
-};
+export type ProjectsPage = PageVisibility &
+  SearchSettings & {
+    projects: ProjectSummary[];
+  };
 
 export type ArticleImage = SanityImageObject & {
   _type: "image";
@@ -56,9 +74,10 @@ export type ProjectPage = Pick<
   Project,
   "title" | "description" | "tags" | "accentTags" | "technologies"
 > &
-  PageVisibility & {
+  PageVisibility &
+  SearchSettings & {
     descriptionBlocks: PortableTextBlock[] | null;
-    hero: (Partial<SanityImageObject> & { alt?: string }) | null;
+    hero: ImageWithAlt | null;
     body: (PortableTextBlock | ArticleImage | ArticleVideo)[] | null;
     nextProject: { title: string; slug: string | null } | null;
   };
@@ -98,10 +117,20 @@ export type HomePage = PageVisibility & {
   profile: Profile | null;
 };
 
+export type HomeSeo = {
+  seo: Seo | null;
+  hideFromSearch: boolean;
+  siteName: string | null;
+  personName: string | null;
+  role: string | null;
+  socialLinks: string[] | null;
+};
+
 export type SiteSettings = {
   name: string;
   title: string;
   description: string;
+  shareImage: ImageWithAlt | null;
 };
 
 type UpdatedAtDocument = {
@@ -109,7 +138,11 @@ type UpdatedAtDocument = {
 };
 
 export type SitemapData = PageVisibility & {
+  homeHiddenFromSearch: boolean;
+  homeCanonicalUrl: string | null;
   documents: UpdatedAtDocument[] | null;
   sections: UpdatedAtDocument[] | null;
-  projects: (UpdatedAtDocument & { slug: string })[] | null;
+  projects:
+    | (UpdatedAtDocument & { slug: string; canonicalUrl: string | null })[]
+    | null;
 };

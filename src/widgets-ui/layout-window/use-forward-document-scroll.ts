@@ -28,13 +28,13 @@ function normalizeWheelDelta(
  */
 export function useForwardDocumentScroll(
   scrollerRef: RefObject<HTMLElement | null>,
-  minimized: boolean
+  disabled: boolean
 ): void {
   const touchActiveRef = useRef(false);
   const lastTouchYRef = useRef(0);
 
   useEffect(() => {
-    if (minimized) return;
+    if (disabled) return;
 
     const getScroller = (): HTMLElement | null => scrollerRef.current;
 
@@ -108,5 +108,5 @@ export function useForwardDocumentScroll(
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [scrollerRef, minimized]);
+  }, [scrollerRef, disabled]);
 }

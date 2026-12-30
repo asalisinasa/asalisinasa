@@ -132,10 +132,15 @@ function WindowButtons({ controls }: { controls: WindowControls }) {
       path: "M3 5.5a3 3 0 1 1 .8 2.5M3 3.3v2.25h2.25"
     },
     {
-      label: minimized ? "Restore window" : "Minimize window",
+      label: controls.docked
+        ? "Restore profile window"
+        : minimized
+          ? "Restore window"
+          : "Minimize window",
       color: styles.dotSand,
       action: controls.minimize,
-      path: minimized ? "M3.3 6h5.4M6 3.3v5.4" : "M3.3 6h5.4"
+      path: minimized ? "M3.3 6h5.4M6 3.3v5.4" : "M3.3 6h5.4",
+      dockLabel: controls.docked ? "Profile" : undefined
     },
     {
       label: maximized ? "Restore window" : "Maximize window",
@@ -149,7 +154,7 @@ function WindowButtons({ controls }: { controls: WindowControls }) {
 
   return (
     <div className={styles.controls}>
-      {buttons.map(({ label, color, action, path }) => (
+      {buttons.map(({ label, color, action, path, dockLabel }) => (
         <button
           key={color}
           type="button"
@@ -164,6 +169,7 @@ function WindowButtons({ controls }: { controls: WindowControls }) {
           >
             <path d={path} />
           </svg>
+          {dockLabel && <span className={styles.restoreLabel}>{dockLabel}</span>}
         </button>
       ))}
     </div>
@@ -198,7 +204,7 @@ export function HeaderWindow({ children }: { children?: ReactNode }) {
           <span className={`${styles.dot} ${styles.dotGreen}`} />
         </div>
       )}
-      {children}
+      {!controls?.docked && children}
     </header>
   );
 }

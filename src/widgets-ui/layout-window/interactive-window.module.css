@@ -4,6 +4,21 @@
   height: calc(var(--size-bar-height) + 2 * var(--border-width-small));
 }
 
+.window[data-window-overlay] {
+  pointer-events: auto;
+}
+
+.window[data-window-overlay][data-mode="minimized"] {
+  max-width: calc(100% - 16px);
+}
+
+.window[data-window-overlay][data-mode="minimized"]:not([data-positioned]) {
+  translate: 0 calc(
+    (100dvh - env(safe-area-inset-bottom) - var(--size-bar-height) -
+        2 * var(--border-width-small)) / 2 - 8px
+  );
+}
+
 .window[data-mode="maximized"] {
   flex: none;
   width: 100dvw;

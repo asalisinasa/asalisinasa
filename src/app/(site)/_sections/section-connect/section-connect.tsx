@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { getExternalLinkProps } from "@/app/_lib/external-link";
 import type { ProfileLink } from "@/sanity/types";
 import { IconLink } from "@/ui/icons";
 import { TerminalSection } from "@/widgets-ui/terminal-section";
@@ -28,10 +29,6 @@ function formatLinkDisplay(href: string): string {
   }
 }
 
-function isExternalHref(href: string): boolean {
-  return href.startsWith("http://") || href.startsWith("https://");
-}
-
 export function SectionConnect({ links }: { links: ProfileLink[] }) {
   return (
     <TerminalSection title="connect --list" ariaLabel="Connect section">
@@ -45,9 +42,7 @@ export function SectionConnect({ links }: { links: ProfileLink[] }) {
             <a
               href={link.href}
               className={styles.link}
-              {...(isExternalHref(link.href)
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
+              {...getExternalLinkProps(link.href)}
             >
               <span className={styles.idx} aria-hidden="true">
                 {index + 1}
