@@ -156,7 +156,6 @@ Accumulated corrections. When the user corrects an approach, append a one-line c
 - Use shared text-link accents: pink in light mode and bright lime in dark mode for hover and keyboard focus, with deeper shades on active and no added underline. Let links in project article bodies inherit the surrounding text color at rest.
 - Ground portfolio write-ups in the project repositories and commit history. Use three or four compact `About the project` paragraphs with concrete examples of the work, followed by a `Built with` list.
 - Use the site palette for theme-dependent backgrounds behind transparent project covers.
-- Collapse the theme switcher 400 ms after the pointer leaves, including after a click, and cancel the collapse if the pointer returns. Keep it open for keyboard focus and touch selection.
 - Mount the home window in the shared site layout so it can dock and reopen over an internal page without changing its URL.
 - Serve project detail pages at `/projects/[slug]` and return 404 for the old `/project/[slug]` route.
 
