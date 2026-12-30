@@ -103,7 +103,7 @@ function buildLlmsTxt(settings: SiteSettings | null, page: HomePage | null) {
       "",
       "## Primary resource",
       "",
-      `- [Projects](${siteUrl}${projectsPath}): Project case studies.`
+      `- [Projects](${siteUrl}${projectsPath}): Product engineering projects.`
     );
   }
 

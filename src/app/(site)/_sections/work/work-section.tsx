@@ -25,7 +25,7 @@ export function WorkSection({ projects }: { projects: ProjectSummary[] }) {
         <h1 className={styles.heading} id="projects-heading">
           Projects
         </h1>
-        <p>Case studies from my work in frontend engineering.</p>
+        <p>Selected projects from my work in product engineering.</p>
       </header>
       {projects.length ? (
         <ul className={styles.grid} data-wide-columns={wideColumns} role="list">
@@ -57,7 +57,7 @@ export function WorkSection({ projects }: { projects: ProjectSummary[] }) {
                       <p className={styles.cardDesc}>{description}</p>
                     )}
                     <span className={styles.cardAction} id={actionId}>
-                      View case study <span aria-hidden="true">→</span>
+                      View project <span aria-hidden="true">→</span>
                     </span>
                   </div>
                 </ProjectCardLink>

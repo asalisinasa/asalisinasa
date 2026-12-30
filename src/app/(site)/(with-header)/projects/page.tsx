@@ -30,7 +30,7 @@ export async function generateMetadata(
     path: projectsPath,
     type: "website",
     title: "Projects | Alina Stepanova",
-    description: "Project case studies by Alina Stepanova.",
+    description: "Product engineering projects by Alina Stepanova.",
     seo: page?.seo,
     showInSearch: page?.showInSearch ?? false,
     inherited
