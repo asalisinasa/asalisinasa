@@ -1,4 +1,3 @@
-import { createImageUrlBuilder } from "@sanity/image-url";
 import type { Metadata, ResolvingMetadata } from "next";
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import Image from "next/image";
@@ -7,7 +6,8 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 
 import { getExternalLinkProps } from "@/app/_lib/external-link";
-import { sanityDataset, sanityProjectId } from "@/sanity/env";
+import { buildPageMetadata } from "@/app/_lib/seo";
+import { imageBuilder } from "@/sanity/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { projectPath, projectsPath } from "@/sanity/project-path";
 import { projectPageQuery } from "@/sanity/queries";
@@ -15,10 +15,6 @@ import type { ArticleImage, ArticleVideo, ProjectPage } from "@/sanity/types";
 
 import styles from "./project-page.module.css";
 
-const imageBuilder = createImageUrlBuilder({
-  projectId: sanityProjectId,
-  dataset: sanityDataset
-});
 const coverWidth = 1600;
 const coverHeight = 900;
 
@@ -101,45 +97,17 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  const { title, hero } = project;
-  const description =
-    project.description?.replace(/\s+/g, " ").trim() || undefined;
-  const url = projectPath(slug);
-  const inherited = await parent;
-  const images = hero?.asset
-    ? [
-        {
-          url: imageBuilder
-            .image({ ...hero, asset: hero.asset })
-            .size(1200, 630)
-            .url(),
-          width: 1200,
-          height: 630,
-          alt: hero.alt ?? ""
-        }
-      ]
-    : undefined;
 
-  return {
-    title,
-    description,
-    robots: { index: false },
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      siteName: inherited.openGraph?.siteName,
-      title,
-      description,
-      images: images ?? inherited.openGraph?.images
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: images ?? inherited.twitter?.images
-    }
-  };
+  return buildPageMetadata({
+    path: projectPath(slug),
+    type: "article",
+    title: project.title,
+    description: project.description,
+    image: project.hero,
+    seo: project.seo,
+    showInSearch: project.showInSearch,
+    inherited: await parent
+  });
 }
 
 export default async function Project({ params }: Props) {

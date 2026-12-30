@@ -11,6 +11,14 @@
 - Site-side Sanity modules live in `src/sanity/`: `client.ts`, `env.ts`, `queries.ts` (`defineQuery`), `types.ts`, `lib/live.ts` (`defineLive`). TypeGen writes `src/sanity.types.ts`; run `npm run typegen` after schema/query changes.
 - Deploy target: Vercel.
 
+## SEO
+
+- Editors manage SEO in Studio: the SEO tab on Home, each Project, and Site settings (site defaults and the Projects page). Shared fields live in `sanity/schemaTypes/seo.ts`.
+- `src/app/_lib/seo.ts` builds page metadata. Empty fields fall back to the page's own content, then to site defaults. `og:url` always stays on the page's own URL, even with a custom canonical.
+- Projects and the project index are `noindex` until enabled in Studio. The sitemap lists only indexable pages whose canonical is their own URL; `/projects/` is excluded because it returns 404 in production.
+- The home page renders `WebSite` and `Person` JSON-LD from Site settings, whoami, and Profile social links.
+- Fetch metadata with `stega: false`, or draft-mode markers leak into the tags.
+
 ## Conventions
 
 - **Content lives in Sanity** (hosted studio). Site-side client and GROQ queries are in `src/sanity/`; sections receive fetched data as props.

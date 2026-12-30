@@ -1,9 +1,12 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { seoGroup } from "./seo";
+
 export const pageHome = defineType({
     name: "pageHome",
     type: "document",
     title: "Home page",
+    groups: [seoGroup],
     fields: [
         defineField({
             name: "hiddenFromSite",
@@ -41,6 +44,15 @@ export const pageHome = defineType({
             ],
             validation: (r) => r.unique(),
         }),
+        defineField({
+            name: "hideFromSearch",
+            title: "Hide from search engines",
+            type: "boolean",
+            description: "Publish this change to add noindex and remove the home page from the sitemap.",
+            group: "seo",
+            initialValue: false,
+        }),
+        defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
     ],
     preview: {
         select: { title: "title" },
