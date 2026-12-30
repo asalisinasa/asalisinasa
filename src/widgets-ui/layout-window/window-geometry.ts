@@ -11,15 +11,18 @@ export interface WindowBounds {
 
 export const center = { x: 0, y: 0 };
 
-export function measureWindow(node: HTMLElement): WindowBounds {
+export function measureWindow(
+  node: HTMLElement,
+  viewportHeight = document.documentElement.clientHeight
+): WindowBounds {
   const { offsetWidth: width, offsetHeight: height } = node;
-  const { clientWidth, clientHeight } = document.documentElement;
+  const { clientWidth } = document.documentElement;
   return {
     width,
     height,
     limit: {
       x: Math.max(0, (clientWidth - width) / 2 - 8),
-      y: Math.max(0, (clientHeight - height) / 2 - 8)
+      y: Math.max(0, (viewportHeight - height) / 2 - 8)
     }
   };
 }

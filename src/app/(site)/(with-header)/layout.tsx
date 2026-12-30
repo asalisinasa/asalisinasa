@@ -18,7 +18,7 @@ export default async function SiteLayout({
   const visibility = data as PageVisibility | null;
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-site-with-header="">
       <SiteHeader showHome={!visibility?.homeHidden} />
       {children}
     </div>

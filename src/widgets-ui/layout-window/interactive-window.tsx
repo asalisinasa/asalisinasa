@@ -42,6 +42,7 @@ interface InteractiveWindowProps {
   tilt?: boolean;
   shakeInertia?: boolean;
   restoreOnDrag?: boolean;
+  overlayRoute?: string;
 }
 
 interface Drag {
@@ -71,10 +72,12 @@ export function InteractiveWindow({
   children,
   tilt = true,
   shakeInertia = true,
-  restoreOnDrag = true
+  restoreOnDrag = true,
+  overlayRoute
 }: InteractiveWindowProps) {
+  const overlay = overlayRoute !== undefined;
   const root = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<WindowMode>("normal");
+  const [mode, setMode] = useState<WindowMode>(overlay ? "minimized" : "normal");
   const [enabled, setEnabled] = useState(false);
   const [hasRoom, setHasRoom] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -88,6 +91,7 @@ export function InteractiveWindow({
   const pending = useRef<ModeChange | null>(null);
   const resizeAnimations = useRef<Animation[]>([]);
   const scrollTop = useRef<number | null>(null);
+  const previousRoute = useRef(overlayRoute);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -100,7 +104,9 @@ export function InteractiveWindow({
   const angle = useTransform(horizontalSpeed, [-1400, 0, 1400], [-1, 0, 1]);
   const rotate = useSpring(angle, { stiffness: 320, damping: 32 });
 
+  const docked = overlay && mode === "minimized";
   const canDrag =
+    !docked &&
     (hasRoom || mode === "minimized") &&
     (mode !== "maximized" || restoreOnDrag);
 
@@ -135,14 +141,23 @@ export function InteractiveWindow({
     stopDrag();
     stopResize();
     if (to === mode) {
-      if (reset) place(center, true);
+      if (docked && root.current) {
+        bounds.current = measureWindow(
+          root.current,
+          root.current.parentElement?.clientHeight
+        );
+        place({ x: 0, y: bounds.current.limit.y }, true);
+      } else if (reset) {
+        place(center, true);
+      }
       return;
     }
     const size = bounds.current;
     const point = constrain(position(), size.limit);
     if (mode === "normal") normalPosition.current = point;
     if (to === "minimized") {
-      scrollTop.current = root.current?.querySelector("main")?.scrollTop ?? 0;
+      scrollTop.current =
+        root.current?.querySelector("[data-window-body]")?.scrollTop ?? 0;
     }
     pending.current = { from: mode, size, position: point, reset };
     setMode(to);
@@ -159,20 +174,25 @@ export function InteractiveWindow({
         stopResize();
         stopDrag();
       }
-      if (!node || resizeAnimations.current[0]?.playState === "running") return;
-      const active = window.innerWidth >= 768;
+      if (!node || resizeAnimations.current[0]?.playState === "running" || !node.offsetWidth) return;
+      const desktop = window.innerWidth >= 768;
+      const active = desktop || overlay;
       setEnabled(active);
-      const size = measureWindow(node);
+      const size = measureWindow(
+        node,
+        overlay ? node.parentElement?.clientHeight : undefined
+      );
       bounds.current = size;
-      if (mode === "normal") {
+      if (mode === "normal" || !desktop) {
         setHasRoom(
-          window.innerWidth >= 1120 ||
-            Math.max(size.limit.x, size.limit.y) >= 32
+          desktop &&
+            (window.innerWidth >= 1120 ||
+              Math.max(size.limit.x, size.limit.y) >= 32)
         );
       }
       const change = pending.current;
       pending.current = null;
-      const main = node.querySelector("main");
+      const main = node.querySelector("[data-window-body]");
       if (main && mode !== "minimized" && scrollTop.current !== null) {
         main.scrollTop = scrollTop.current;
         scrollTop.current = null;
@@ -184,12 +204,18 @@ export function InteractiveWindow({
         return;
       }
       if (!change) {
+        if (docked) {
+          place({ x: 0, y: size.limit.y });
+          return;
+        }
         if (!drag.current) place(position());
         return;
       }
 
       let target = center;
-      if (mode !== "maximized" && !change.reset) {
+      if (docked) {
+        target = { x: 0, y: size.limit.y };
+      } else if (mode !== "maximized" && !change.reset) {
         target =
           change.from === "maximized" && mode === "normal"
             ? normalPosition.current
@@ -200,7 +226,7 @@ export function InteractiveWindow({
       }
       place(target);
 
-      if (reduceMotion) return;
+      if (reduceMotion || !change.size.width) return;
       // The frame clips the content. Keep its text at a fixed width throughout
       // the transition so wrapping is resolved only once per mode change.
       const duration = 300;
@@ -231,6 +257,16 @@ export function InteractiveWindow({
       }
     }
   );
+
+  const onRouteChange = useEffectEvent(() => {
+    changeMode(overlay ? "minimized" : "normal", true);
+  });
+
+  useLayoutEffect(() => {
+    if (previousRoute.current === overlayRoute) return;
+    previousRoute.current = overlayRoute;
+    onRouteChange();
+  }, [overlayRoute]);
 
   useLayoutEffect(() => {
     const node = root.current;
@@ -383,9 +419,10 @@ export function InteractiveWindow({
     return () => window.removeEventListener("keydown", onEscape);
   }, []);
 
-  const controls = enabled
+  const controls = enabled || overlay
     ? {
         mode,
+        docked,
         canDrag,
         onPointerDown,
         onDoubleClick() {
@@ -393,7 +430,7 @@ export function InteractiveWindow({
         },
         reset: () => changeMode("normal", true),
         minimize: () =>
-          changeMode(mode === "minimized" ? "normal" : "minimized"),
+          changeMode(mode === "minimized" ? "normal" : "minimized", overlay),
         maximize,
         startMove() {
           place(position());
@@ -411,16 +448,20 @@ export function InteractiveWindow({
   return (
     <LazyMotion features={domMin}>
       <WindowContext value={controls}>
-        <MotionDiv
-          aria-hidden="true"
-          className={styles.glow}
-          style={{ x: reduced ? 0 : backgroundX, y: reduced ? 0 : backgroundY }}
-        />
+        {!overlay && (
+          <MotionDiv
+            aria-hidden="true"
+            className={styles.glow}
+            style={{ x: reduced ? 0 : backgroundX, y: reduced ? 0 : backgroundY }}
+          />
+        )}
         <MotionDiv
           ref={root}
           className={`${styles.layoutWindow} ${sizes.window}`}
           aria-label="Layout window resume card"
           data-mode={mode}
+          data-window-overlay={overlay || undefined}
+          data-positioned={enabled || undefined}
           data-dragging={dragging || undefined}
           data-interactive=""
           style={{ x, y, rotate: tilt && !reduced ? rotate : 0 }}

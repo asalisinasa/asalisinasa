@@ -252,6 +252,20 @@
   color: light-dark(var(--text-strong), var(--sand-dark));
 }
 
+.restoreLabel {
+  position: absolute;
+  inset: 0 0 0 96px;
+  display: grid;
+  place-items: center;
+  padding-inline-end: 96px;
+  font: var(--font-weight-semibold) var(--font-size-small) /
+    var(--line-height-tight) var(--mono);
+}
+
+.controls button:has(.restoreLabel) path {
+  opacity: 1;
+}
+
 .mover {
   position: absolute;
   left: 90px;

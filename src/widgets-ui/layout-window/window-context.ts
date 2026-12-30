@@ -6,6 +6,7 @@ export type WindowMode = "normal" | "minimized" | "maximized";
 
 export interface WindowControls {
   mode: WindowMode;
+  docked: boolean;
   canDrag: boolean;
   onPointerDown: PointerEventHandler<HTMLElement>;
   onDoubleClick: () => void;

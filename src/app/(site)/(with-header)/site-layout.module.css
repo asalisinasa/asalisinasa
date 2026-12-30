@@ -14,6 +14,10 @@
   display: flow-root;
 }
 
+:global(body):has([data-window-overlay]) .page {
+  padding-block-end: calc(var(--size-bar-height) + 2 * var(--border-width-small) + 8px);
+}
+
 .navigation {
   position: sticky;
   inset-block-start: calc(-1 * var(--navigation-height));
