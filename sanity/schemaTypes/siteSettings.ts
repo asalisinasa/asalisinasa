@@ -1,5 +1,6 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { navigationFile, navigationPage, navigationUrl } from "./navigation";
 import { seoGroup, shareImageField } from "./seo";
 
 export const siteSettings = defineType({
@@ -37,6 +38,17 @@ export const siteSettings = defineType({
             type: "boolean",
             description: "Publish this change to hide the project index. Individual projects have their own visibility setting.",
             initialValue: false,
+        }),
+        defineField({
+            name: "navigation",
+            title: "Navigation",
+            type: "array",
+            description: "Links in the window header, next to the window buttons. Drag to reorder.",
+            of: [
+                defineArrayMember({ type: navigationPage.name }),
+                defineArrayMember({ type: navigationUrl.name }),
+                defineArrayMember({ type: navigationFile.name }),
+            ],
         }),
         defineField({
             ...shareImageField,

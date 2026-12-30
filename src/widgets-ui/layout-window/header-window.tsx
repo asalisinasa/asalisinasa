@@ -176,7 +176,13 @@ function WindowButtons({ controls }: { controls: WindowControls }) {
   );
 }
 
-export function HeaderWindow({ children }: { children?: ReactNode }) {
+export function HeaderWindow({
+  navigation,
+  children
+}: {
+  navigation?: ReactNode;
+  children?: ReactNode;
+}) {
   const controls = use(WindowContext);
 
   return (
@@ -193,9 +199,6 @@ export function HeaderWindow({ children }: { children?: ReactNode }) {
             aria-hidden="true"
           />
           <WindowButtons controls={controls} />
-          {controls.canDrag && controls.mode !== "maximized" && (
-            <MoveWindow controls={controls} />
-          )}
         </>
       ) : (
         <div className={styles.dots} aria-hidden="true">
@@ -204,7 +207,11 @@ export function HeaderWindow({ children }: { children?: ReactNode }) {
           <span className={`${styles.dot} ${styles.dotGreen}`} />
         </div>
       )}
-      {!controls?.docked && children}
+      {!controls?.docked && navigation}
+      {controls?.canDrag && controls.mode !== "maximized" && (
+        <MoveWindow controls={controls} />
+      )}
+      {!controls?.docked && <div className={styles.actions}>{children}</div>}
     </header>
   );
 }

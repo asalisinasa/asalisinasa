@@ -43,7 +43,6 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: var(--size-bar-height);
   min-height: var(--size-bar-height);
   padding: 0 var(--spacing-2x-small) 0 var(--spacing-3x-large);
@@ -122,7 +121,7 @@
     grid-auto-columns: var(--control-width);
     justify-items: center;
     gap: 0;
-    margin-inline: -6px -10px;
+    margin-inline-start: -6px;
   }
 
   :global(body):has(.glow) {
@@ -214,7 +213,11 @@
 }
 
 .controls {
-  margin-inline: -6px -10px;
+  margin-inline-start: -6px;
+}
+
+.actions {
+  margin-inline-start: auto;
 }
 
 .controls button,
@@ -266,9 +269,9 @@
   opacity: 1;
 }
 
+/* Stays in the flow after the links, so a full header keeps a place to drag. */
 .mover {
-  position: absolute;
-  left: 90px;
+  flex: none;
   pointer-events: none;
 }
 
@@ -279,10 +282,6 @@
 
   .controls button {
     height: 36px;
-  }
-
-  .mover {
-    left: 100px;
   }
 }
 
@@ -318,6 +317,7 @@
 }
 
 .mover:has(.moveActions) {
+  position: absolute;
   inset: 0;
   justify-content: center;
   gap: var(--spacing-small);

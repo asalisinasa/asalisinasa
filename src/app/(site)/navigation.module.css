@@ -1,3 +1,14 @@
+.navigation {
+  min-width: 0;
+  overflow-x: auto;
+  scroll-padding-inline: var(--spacing-4x-large);
+  scrollbar-width: none;
+}
+
+.list {
+  display: flex;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
@@ -7,4 +18,39 @@
   color: var(--link-interaction-color, var(--green-dark));
   font: var(--font-weight-semibold) var(--font-size-small) /
     var(--line-height-tight) var(--mono);
+  white-space: nowrap;
+}
+
+/* The scroll container clips the default outer focus ring. */
+.link:focus-visible {
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring);
+}
+
+/* Fade the edges that have more links behind them. */
+@supports (animation-timeline: scroll()) {
+  .navigation {
+    animation: fade-edges linear;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes fade-edges {
+  from,
+  to {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 24px calc(100% - 24px),
+      transparent
+    );
+    mask-size: calc(100% + 24px) 100%;
+  }
+
+  from {
+    mask-position: -24px 0;
+  }
+
+  to {
+    mask-position: 0 0;
+  }
 }

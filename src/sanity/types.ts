@@ -29,6 +29,13 @@ export type ProfileLink = {
   kind: "primary" | "social" | "archive" | null;
 };
 
+export type NavigationItem = {
+  _type: "navigationPage" | "navigationUrl" | "navigationFile";
+  _key: string;
+  label: string | null;
+  href: string | null;
+};
+
 export type SkillGroup = {
   _key?: string;
   title: string;
@@ -113,6 +120,7 @@ export type HomePageSection = WhoamiSection | TagGroupsSection;
 
 export type HomePage = PageVisibility & {
   title: string;
+  navigation: NavigationItem[] | null;
   sections: HomePageSection[] | null;
   profile: Profile | null;
 };

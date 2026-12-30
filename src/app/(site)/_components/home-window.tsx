@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { cache } from "react";
 
 import { sanityFetch } from "@/sanity/lib/live";
-import { projectsPath } from "@/sanity/project-path";
 import { homePageQuery } from "@/sanity/queries";
 import type { HomePage, HomePageSection } from "@/sanity/types";
 import { ThemeToggle } from "@/ui/theme";
@@ -15,8 +13,8 @@ import { SectionTerminalHero } from "../_sections/section-terminal-hero/section-
 // import { StatusSection } from "../_sections/status/status-section";
 // import { UptimeSection } from "../_sections/uptime/uptime-section";
 
-import styles from "../navigation.module.css";
 import { SiteWindow } from "./site-window";
+import { WindowNavigation } from "./window-navigation";
 
 export const getHomePage = cache(async () => {
   const { data } = await sanityFetch({
@@ -62,16 +60,15 @@ export async function HomeWindow() {
 
   return (
     <SiteWindow
-      header={
-        <>
-          {process.env.NODE_ENV !== "production" && !page.projectsHidden && (
-            <Link className={styles.link} href={projectsPath}>
-              Projects
-            </Link>
-          )}
-          <ThemeToggle />
-        </>
+      navigation={
+        <WindowNavigation
+          items={page.navigation}
+          showProjects={
+            process.env.NODE_ENV !== "production" && !page.projectsHidden
+          }
+        />
       }
+      header={<ThemeToggle />}
     >
       {sections?.map(renderHomeSection)}
 

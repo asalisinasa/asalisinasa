@@ -1,5 +1,6 @@
 import type { SchemaTypeDefinition } from "sanity";
 
+import { navigationFile, navigationPage, navigationUrl } from "./navigation";
 import { pageHome } from "./pageHome";
 import { profile } from "./profile";
 import { project } from "./project";
@@ -17,5 +18,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
     skillGroup,
     sectionWhoami,
     sectionTagGroups,
+    navigationPage,
+    navigationUrl,
+    navigationFile,
     seo,
 ];
