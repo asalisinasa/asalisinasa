@@ -10,7 +10,7 @@ import { useTheme } from "./theme-provider";
 
 import styles from "./theme-toggle.module.css";
 
-const COLLAPSE_DELAY_MS = 500;
+const COLLAPSE_DELAY_MS = 400;
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: "Use system theme",
