@@ -98,7 +98,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/opengraph-image.png",
           width: 1200,
           height: 630,
-          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+          alt: "Alina Stepanova, Product Engineer & Applied AI Engineer, next to a round green logo"
         }
       ]
     },
@@ -111,7 +111,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/twitter-image.png",
           width: 1200,
           height: 630,
-          alt: "Alina Stepanova — Frontend & Applied AI Engineer"
+          alt: "Alina Stepanova, Product Engineer & Applied AI Engineer, next to a round green logo"
         }
       ]
     }
